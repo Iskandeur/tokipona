@@ -2,7 +2,7 @@ window.I18N = window.I18N || {};
 window.I18N.de = {
   code: "de", name: "Deutsch",
   ui: {
-    appTitle: "toki pona · die kleinste Sprache der Welt",
+    appTitle: "toki lili · lerne Toki Pona im Spiel",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "Ich bin Kije, der Waschbär. Toki Pona ist eine Sprache mit nur 135 Wörtern. Willst du sie mit mir lernen?",
     welcomeBack: "Schön, dass du wieder da bist! Geht das Abenteuer weiter?",
@@ -37,7 +37,7 @@ window.I18N.de = {
     sheetTitle: "toki pona: das Merkblatt", sheetSub: "Alle Wörter und alle Regeln auf zwei Seiten",
     sheetWords: "Die Wörter", sheetRules: "Die Regeln", sheetNumbers: "Die Zahlen", sheetPhrases: "Nützliche Sätze", sheetSound: "Aussprache",
     sheetSoundText: "Jeder Buchstabe klingt immer gleich, fast genau wie im Deutschen. j = wie in „ja“ · u = wie in „gut“ · s = immer scharf wie „ß“ · w = wie das englische „w“. Betont wird die erste Silbe.",
-    sheetSite: "Zum spielerischen Lernen:"
+    sheetSite: "toki lili · Zum spielerischen Lernen:"
   },
   worlds: {
     open: ["Die Wiese des Anfangs", "Deine ersten Wörter und deine ersten Sätze"],

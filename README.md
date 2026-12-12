@@ -1,4 +1,4 @@
-# toki pona · the smallest language in the world
+# toki lili · learn toki pona by playing
 
 A free site for kids (and curious grown-ups) to learn toki pona by playing:
 135 words, 22 short lessons, 6 boss fights, spaced review, a dictionary,

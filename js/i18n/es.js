@@ -2,7 +2,7 @@ window.I18N = window.I18N || {};
 window.I18N.es = {
   code: "es", name: "Español",
   ui: {
-    appTitle: "toki pona · el idioma más pequeño del mundo",
+    appTitle: "toki lili · aprende toki pona jugando",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "Soy Kije, el mapache. El toki pona es un idioma con solo 135 palabras. ¿Quieres aprenderlo conmigo?",
     welcomeBack: "¡Qué alegría verte otra vez! ¿Seguimos la aventura?",
@@ -37,7 +37,7 @@ window.I18N.es = {
     sheetTitle: "toki pona: la ficha", sheetSub: "Todas las palabras y todas las reglas en dos páginas",
     sheetWords: "Las palabras", sheetRules: "Las reglas", sheetNumbers: "Los números", sheetPhrases: "Frases útiles", sheetSound: "Pronunciación",
     sheetSoundText: "Cada letra suena siempre igual. Las vocales son como en español. j = «y» de yo · w = «u» de huevo · k = «c» de casa · s = «s» de sol. La fuerza va en la primera sílaba.",
-    sheetSite: "Para aprender jugando:"
+    sheetSite: "toki lili · Para aprender jugando:"
   },
   worlds: {
     open: ["La pradera del comienzo", "Tus primeras palabras y tus primeras frases"],

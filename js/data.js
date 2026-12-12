@@ -1,6 +1,7 @@
 // toki pona : les données qui ne dépendent pas de la langue du visiteur.
 // Chaque mot : [mot, emoji]. Les traductions vivent dans js/i18n/<langue>.js.
 window.TP = {
+  art: true, // décors peints (img/biome-<monde>.jpg) ; false = paysages dessinés en SVG
   emoji: {
     a:"😮", akesi:"🦎", ala:"❌", alasa:"🏹", ale:"♾️", anpa:"⬇️", ante:"🔀", anu:"🤷", awen:"⚓",
     e:"🎯", en:"➕", esun:"🛒", ijo:"🧩", ike:"👎", ilo:"🔧", insa:"📥", jaki:"🤢", jan:"🧑",

@@ -2,7 +2,7 @@ window.I18N = window.I18N || {};
 window.I18N.en = {
   code: "en", name: "English",
   ui: {
-    appTitle: "toki pona · the smallest language in the world",
+    appTitle: "toki lili · learn toki pona by playing",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "I'm Kije the raccoon. Toki pona is a language with only 135 words. Want to learn it with me?",
     welcomeBack: "Good to see you again! Shall we go on with the adventure?",
@@ -37,7 +37,7 @@ window.I18N.en = {
     sheetTitle: "toki pona: the cheat sheet", sheetSub: "All the words and all the rules on two pages",
     sheetWords: "The words", sheetRules: "The rules", sheetNumbers: "The numbers", sheetPhrases: "Useful phrases", sheetSound: "Pronunciation",
     sheetSoundText: "Each letter always sounds the same. j = \"y\" in yes · a = \"ah\" · e = \"eh\" · i = \"ee\" · o = \"oh\" · u = \"oo\". Say the first syllable a bit louder.",
-    sheetSite: "To learn while playing:"
+    sheetSite: "toki lili · To learn while playing:"
   },
   worlds: {
     open: ["The First Meadow", "Your first words and your first sentences"],

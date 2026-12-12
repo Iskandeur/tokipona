@@ -166,8 +166,9 @@
       art: `<ellipse cx="200" cy="58" rx="60" ry="18" fill="#ffd166" opacity=".45"/><g fill="#5a3340" opacity=".8"><circle cx="196" cy="34" r="14"/><circle cx="216" cy="20" r="12"/><circle cx="190" cy="10" r="9"/></g><path d="M80 160 L170 60 H230 L320 160Z" fill="#4a1f24"/><path d="M170 60 H230 L223 76 Q213 98 207 80 Q200 112 192 82 Q186 94 178 74Z" fill="#ffb02e"/><g fill="#ffb02e"><circle cx="150" cy="40" r="2.5"/><circle cx="250" cy="32" r="2"/><circle cx="236" cy="50" r="2.5"/><circle cx="166" cy="22" r="2"/></g><path d="M0 140 Q100 120 200 140 T400 132 V160 H0Z" fill="#35121a"/><path d="M0 150 Q100 140 200 152 T400 146 V160 H0Z" fill="#ff5a2e"/><path d="M0 156 Q200 148 400 156 V160 H0Z" fill="#35121a"/>` }
   };
   const sceneSvg = (id) => { const B = BIOME[id]; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="k${id}" x2="0" y2="1"><stop offset="0" stop-color="${B.sky[0]}"/><stop offset="1" stop-color="${B.sky[1]}"/></linearGradient></defs><rect width="400" height="160" fill="url(#k${id})"/>${B.art}</svg>`; };
+  const artUrl = (id) => new URL(`img/biome-${id}.jpg`, document.baseURI).href;
   function setBiome(id) {
-    if (id) { document.body.dataset.b = id; document.body.style.setProperty("--scene", `url("data:image/svg+xml,${encodeURIComponent(sceneSvg(id))}")`); }
+    if (id) { document.body.dataset.b = id; document.body.style.setProperty("--scene", TP.art ? `url("${artUrl(id)}")` : `url("data:image/svg+xml,${encodeURIComponent(sceneSvg(id))}")`); }
     else { delete document.body.dataset.b; document.body.style.removeProperty("--scene"); }
   }
 
@@ -187,7 +188,7 @@
   function viewHome() {
     const nl = nextLesson(), n = learned().length;
     const hello = S.name ? t("helloName", { name: esc(S.name) }) : t("hello");
-    let h = `<header class="hero">
+    let h = `<div class="brand"><span class="sp" aria-hidden="true">toki lili</span><b>toki lili</b></div><header class="hero">
       <div class="mascot" id="mascot" title="kijetesantakalu">🦝</div>
       <div class="bubble"><b>${hello}</b><br>${esc(nl === 0 ? t("pitch") : nl < 0 ? t("allDone") : t("welcomeBack"))}</div>
     </header>
@@ -207,8 +208,8 @@
       const pts = w.lessons.map((li, k) => [XS[k % XS.length], k * ROW + 53]).concat([[50, rows * ROW + 66]]);
       let d = `M${pts[0][0]} ${pts[0][1]}`;
       for (let i = 1; i < pts.length; i++) d += ` C${pts[i - 1][0]} ${pts[i - 1][1] + ROW / 2} ${pts[i][0]} ${pts[i][1] - ROW / 2} ${pts[i][0]} ${pts[i][1]}`;
-      h += `<section class="world ${wopen ? "" : "wlocked"} ${S.boss[wi] ? "wdone" : ""}" id="w-${w.id}" data-w="${w.id}" style="--c:${w.color};--g1:${B.ground[0]};--g2:${B.ground[1]}">
-        <div class="wbanner">${sceneSvg(w.id)}<div class="wtitle"><h2>${esc(title)}</h2><p>${esc(wopen ? sub : t("worldLocked"))}</p></div>
+      h += `<section class="world ${TP.art ? "painted" : ""} ${wopen ? "" : "wlocked"} ${S.boss[wi] ? "wdone" : ""}" id="w-${w.id}" data-w="${w.id}" style="--c:${w.color};--g1:${B.ground[0]};--g2:${B.ground[1]}${TP.art ? `;--art:url('${artUrl(w.id)}')` : ""}">
+        <div class="wbanner">${TP.art ? "" : sceneSvg(w.id)}<div class="wtitle"><h2>${esc(title)}</h2><p>${esc(wopen ? sub : t("worldLocked"))}</p></div>
           <span class="wbadge">${S.boss[wi] ? "🏆" : wopen ? `${got}/${rows}` : "🔒"}</span><span class="wnum">${wi + 1}</span></div>
         <div class="path" style="height:${total}px"><svg class="trail" viewBox="0 0 100 ${total}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" vector-effect="non-scaling-stroke"/></svg>`;
       w.lessons.forEach((li, k) => {
@@ -233,7 +234,7 @@
   const codeHtml = (code) => `<div class="code">${code.split(" ").map((w) => `<span>${sp(w)}<b>${w}</b></span>`).join("")}</div>`;
   function askName() {
     sessionStorage.setItem("asked", "1");
-    const d = modal(`<div class="mascot">🦝</div><h2>toki!</h2><p>${esc(t("askName"))}</p>
+    const d = modal(`<div class="mascot">🦝</div><div class="brand in"><span class="sp" aria-hidden="true">toki lili</span><b>toki lili</b></div><p>${esc(t("askName"))}</p>
       <input id="nm" maxlength="20" autocomplete="given-name" placeholder="${esc(t("namePh"))}" value="${esc(S.name)}">
       <p class="err" id="er"></p>
       <button class="btn go" id="mk">${esc(t("acctCreate"))}</button>
@@ -557,7 +558,7 @@
         const ok = await copyText(url); track("secret_share");
         $("#shared").innerHTML = `<b>${ok ? "✅ " + esc(t("copied")) : esc(t("linkReady"))}</b><input id="lnk" readonly value="${esc(url)}">${navigator.share ? `<button class="btn ghost" id="nshare">📤 ${esc(t("shareBtn"))}</button>` : ""}`;
         const inp = $("#lnk"); inp.onfocus = () => inp.select(); inp.onclick = () => inp.select();
-        const ns = $("#nshare"); if (ns) ns.onclick = () => navigator.share({ title: "toki pona", url }).catch(() => {});
+        const ns = $("#nshare"); if (ns) ns.onclick = () => navigator.share({ title: "toki lili", url }).catch(() => {});
       };
     }
   }
@@ -602,7 +603,7 @@
       <p class="dglyph">${sp(full ? "jan ni li sona pona e toki pona" : "jan ni li kama sona e toki pona")}</p>
       <p class="tpline">${full ? "jan ni li sona pona e toki pona." : "jan ni li kama sona e toki pona."}</p>
       <p>${esc(full ? t("diplomaText") : t("diplomaProgress", { n, total: TAUGHT.length }))}</p>
-      <p class="dfoot">🦝 ${new Date().toLocaleDateString(L.code)} · ⭐ ${stars()} · 📚 ${n}/${TAUGHT.length}</p></div>
+      <p class="dfoot">🦝 toki lili · ${new Date().toLocaleDateString(L.code)} · ⭐ ${stars()} · 📚 ${n}/${TAUGHT.length}</p></div>
       <button class="btn go noprint" onclick="print()">🖨️ ${esc(t("print"))}</button></main>` + nav("");
     if (full) confetti();
     track("diploma", full ? "complet" : "en cours");

@@ -2,7 +2,7 @@ window.I18N = window.I18N || {};
 window.I18N.fr = {
   code: "fr", name: "Français",
   ui: {
-    appTitle: "toki pona · la langue la plus petite du monde",
+    appTitle: "toki lili · apprends le toki pona en jouant",
     hello: "toki !", helloName: "toki, jan {name} !",
     pitch: "Je suis Kije le raton laveur. Le toki pona, c'est une langue avec seulement 135 mots. Tu veux l'apprendre avec moi ?",
     welcomeBack: "Content de te revoir ! On continue l'aventure ?",
@@ -37,7 +37,7 @@ window.I18N.fr = {
     sheetTitle: "toki pona : la fiche", sheetSub: "Tous les mots et toutes les règles sur deux pages",
     sheetWords: "Les mots", sheetRules: "Les règles", sheetNumbers: "Les nombres", sheetPhrases: "Phrases utiles", sheetSound: "Prononciation",
     sheetSoundText: "Chaque lettre se prononce toujours pareil. j = « y » de yoyo · u = « ou » · e = « é » · s = « ss » · w = « w » de wapiti. On appuie sur la première syllabe.",
-    sheetSite: "Pour apprendre en jouant :"
+    sheetSite: "toki lili · Pour apprendre en jouant :"
   },
   worlds: {
     open: ["La prairie du début", "Tes premiers mots et tes premières phrases"],
