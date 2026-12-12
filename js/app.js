@@ -79,7 +79,29 @@
       });
     } catch (e) { /* pas de son, pas grave */ }
   }
-  const sfx = { ok: () => beep([660, 880], 0.11), ko: () => beep([220, 165], 0.16, "square"), win: () => beep([523, 659, 784, 1047], 0.13), hit: () => beep([180, 90], 0.09, "sawtooth"), tap: () => beep([520], 0.05) };
+  // Effets sonores : de vrais sons (dossier sfx/), chargés au premier geste ; tant qu'ils manquent, un bip les remplace.
+  const SFX = { tap: [0.45, () => beep([520], 0.05)], ok: [0.7, () => beep([660, 880], 0.11)], ko: [0.6, () => beep([220, 165], 0.16, "square")], win: [0.8, () => beep([523, 659, 784, 1047], 0.13)],
+    hit: [0.7, () => beep([180, 90], 0.09, "sawtooth")], boss: [0.75, () => beep([147, 110], 0.2, "sawtooth")], star: [0.6, () => beep([880, 1175], 0.09)], lose: [0.65, () => beep([330, 262, 196], 0.16)] };
+  const bufs = {}; let sfxAsked = false;
+  function loadSfx() {
+    if (sfxAsked) return; sfxAsked = true;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      Object.keys(SFX).forEach((k) => fetch(`sfx/${k}.mp3`).then((r) => r.arrayBuffer()).then((a) => new Promise((ok, ko) => actx.decodeAudioData(a, ok, ko))).then((b) => { bufs[k] = b; }).catch(() => {}));
+    } catch (e) { /* pas de son, pas grave */ }
+  }
+  window.addEventListener("pointerdown", loadSfx, { once: true }); window.addEventListener("keydown", loadSfx, { once: true });
+  function play(k) {
+    if (!S.sound) return;
+    const [vol, repli] = SFX[k];
+    try {
+      if (!bufs[k]) return repli();
+      if (actx.state === "suspended") actx.resume();
+      const src = actx.createBufferSource(), g = actx.createGain();
+      src.buffer = bufs[k]; g.gain.value = vol; src.connect(g); g.connect(actx.destination); src.start();
+    } catch (e) { /* pas de son, pas grave */ }
+  }
+  const sfx = {}; Object.keys(SFX).forEach((k) => { sfx[k] = () => play(k); });
 
   // Le toki pona n'a pas de voix de synthèse. Ses syllabes (consonne + voyelle, n final) sont exactement celles des kana :
   // une voix japonaise le prononce donc presque parfaitement. Sinon, une voix espagnole ou italienne avec une réécriture.
@@ -247,7 +269,7 @@
       $("#mk", d).disabled = true;
       try {
         const r = await api("/api/account", { name: name(), vid: S.vid, lang: L.code, state: progress() });
-        S.name = r.name; S.acct = { token: r.token, code: r.code }; save(); d.remove(); showCode(true);
+        S.name = r.name; S.acct = { token: r.token, code: r.code }; save(); sfx.star(); d.remove(); showCode(true);
       } catch (e) { S.name = name(); save(); d.remove(); route(); } // serveur muet : on joue quand même, sur cet appareil
     };
     $("#mk", d).onclick = create; nm.onkeydown = (e) => { if (e.key === "Enter") create(); };
@@ -454,7 +476,7 @@
     let h = "";
     if (run.boss) {
       const win = run.hp <= 0;
-      if (win) { S.boss[run.wi] = true; S.xp += 50; sfx.win(); confetti(["🏆", "⭐", "💥", "✨"]); } else sfx.ko();
+      if (win) { S.boss[run.wi] = true; S.xp += 50; sfx.win(); confetti(["🏆", "⭐", "💥", "✨"]); } else sfx.lose();
       track("boss", run.wi + (win ? " gagné" : " perdu"));
       const last = run.wi === TP.worlds.length - 1;
       h = `<main class="end"><div class="endface ${win ? "dead" : ""}">${run.boss.emoji}</div>
@@ -488,7 +510,7 @@
     app.innerHTML = `<main class="end bossintro" style="--c:${W.color}"><div class="endface wob">${W.boss.emoji}</div><h1>${esc(t("bossIntro"))}</h1>
       <p class="tpline">monsuta li kama! o utala kepeken sona sina!</p><p>${esc(t("bossRules"))}</p>
       <button class="btn go" id="fight">⚔️ ${esc(t("fight"))}</button><a class="btn ghost" href="#/">${esc(t("backMap"))}</a></main>`;
-    $("#fight").onclick = () => startRun({ wi, boss: W.boss, steps: bossSteps(wi) });
+    $("#fight").onclick = () => { sfx.boss(); startRun({ wi, boss: W.boss, steps: bossSteps(wi) }); };
   }
   function viewReview() {
     const steps = reviewSteps();
@@ -638,7 +660,7 @@
       return;
     }
     typed = (typed + e.key.toLowerCase()).slice(-15);
-    if (typed === "kijetesantakalu") { track("egg"); S.egg = true; S.xp += 5; save(); sfx.win(); confetti(["🦝"]); }
+    if (typed === "kijetesantakalu") { track("egg"); S.egg = true; S.xp += 5; save(); sfx.star(); confetti(["🦝"]); }
   });
   route();
   track("visit");
