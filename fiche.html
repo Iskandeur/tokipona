@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>toki pona : la fiche</title>
+<style>
+@font-face { font-family: "sitelen"; src: url("fonts/nasin-nanpa.otf") format("opentype"); }
+@font-face { font-family: "Lilita"; src: url("fonts/lilita-one.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; src: url("fonts/nunito-700.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 900; src: url("fonts/nunito-900.woff2") format("woff2"); }
+@page { size: A4; margin: 9mm; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ece6d8; font: 700 8.6pt/1.22 "Nunito", "Segoe UI", system-ui, sans-serif; color: #2b2350; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bar { max-width: 210mm; margin: 12px auto; display: flex; gap: 10px; align-items: center; padding: 0 8px; font-size: 15px; }
+.bar a { color: #5b8def; } .bar button { font: inherit; font-family: "Lilita"; font-size: 18px; background: #35c46a; color: #fff; border: 0; border-radius: 14px; padding: 10px 18px; box-shadow: 0 4px 0 #249a50; cursor: pointer; margin-left: auto; }
+.bar select { font: inherit; border-radius: 10px; padding: 6px; }
+.page { width: 210mm; min-height: 297mm; margin: 0 auto 14px; background: #fff; padding: 9mm; }
+h1 { font: 400 21pt/1 "Lilita"; margin: 0; } h1 small { font: 700 9.5pt "Nunito"; color: #6b648c; margin-left: 8px; }
+header { display: flex; align-items: center; gap: 8px; border-bottom: 2.5px solid #ffd166; padding-bottom: 4px; margin-bottom: 6px; }
+header .r { margin-left: auto; text-align: right; color: #6b648c; font-size: 8pt; } header .r b { color: #5b8def; font-size: 9.5pt; }
+.sp { font-family: "sitelen"; font-weight: 400; line-height: 1; }
+.cols { column-count: 3; column-gap: 5mm; }
+.grp { break-inside: avoid; margin-bottom: 3.5px; border: 1.5px solid var(--c); border-radius: 7px; overflow: hidden; }
+.grp h2 { margin: 0; font: 400 8.6pt/1.35 "Lilita"; color: #fff; background: var(--c); padding: 0 6px; }
+.w { display: grid; grid-template-columns: 5.4mm 17mm 1fr; align-items: center; column-gap: 3px; padding: 0 4px; min-height: 4.3mm; }
+.w:nth-child(odd) { background: #faf7ef; }
+.w .sp { font-size: 12pt; color: #2b2350; text-align: center; } .w b { font-weight: 900; font-size: 8.6pt; } .w span:last-child { color: #4d466e; font-size: 7.3pt; line-height: 1.05; }
+.w.long { grid-template-columns: 5.4mm 1fr; } .w.long span:last-child { grid-column: 2; }
+.rules { column-count: 3; column-gap: 4mm; font-size: 7.4pt; }
+.rule { break-inside: avoid; margin-bottom: 3.5px; padding: 2.5px 6px; border-left: 4px solid var(--c); background: #faf7ef; border-radius: 0 7px 7px 0; }
+.rule h3 { margin: 0 0 1px; font: 400 9pt/1.15 "Lilita"; color: var(--c); }
+.rule p { margin: 0 0 1px; font-size: 7.4pt; } .rule p b { background: #fff1c9; border-radius: 3px; padding: 0 2px; }
+.ex { display: flex; gap: 0 4px; align-items: baseline; flex-wrap: wrap; font-size: 7.4pt; } .ex .sp { font-size: 10pt; color: #5b8def; } .ex b { font-weight: 900; } .ex i { font-style: normal; color: #6b648c; }
+.box { break-inside: avoid; border: 2px solid #ffd166; border-radius: 8px; padding: 3px 6px; margin-bottom: 4px; }
+.box h3 { margin: 0 0 1px; font: 400 9pt/1.2 "Lilita"; }
+.nums { display: flex; flex-wrap: wrap; gap: 3px 10px; } .nums span b { font-weight: 900; }
+footer { margin-top: 6px; color: #6b648c; font-size: 7.4pt; text-align: center; }
+@media print { body { background: #fff; } .bar { display: none; } .page { margin: 0; padding: 0; width: auto; min-height: 0; max-height: 278mm; overflow: hidden; break-after: page; } .page:last-child { break-after: auto; } }
+</style>
+</head>
+<body>
+<div class="bar"><a id="back" href="./">← toki pona</a><select id="lg"></select><button onclick="print()">🖨️ <span id="pr"></span></button></div>
+<div id="out"></div>
+<script src="js/data.js"></script>
+<script src="js/i18n/en.js"></script>
+<script src="js/i18n/fr.js"></script>
+<script src="js/i18n/es.js"></script>
+<script src="js/i18n/de.js"></script>
+<script>
+(function () {
+  var TP = window.TP, I18N = window.I18N, q = new URLSearchParams(location.search).get("lang"), code = "en";
+  var saved = ""; try { saved = (JSON.parse(localStorage.getItem("tp-kids-v1") || "{}").lang) || ""; } catch (e) {}
+  var cands = [q, saved].concat((navigator.languages || [navigator.language || "en"]).map(function (l) { return String(l).toLowerCase().slice(0, 2); }));
+  for (var i = 0; i < cands.length; i++) if (cands[i] && I18N[cands[i]]) { code = cands[i]; break; }
+  var L = I18N[code] || I18N[Object.keys(I18N)[0]], t = function (k) { return L.ui[k] || k; };
+  var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+  var sp = function (s) { return '<span class="sp">' + esc(s.replace(/[.,!?…]/g, "").split(/\s+/).filter(function (w) { return TP.emoji[w]; }).join(" ")) + "</span>"; };
+  var g = function (w) { return L.w[w] || w; };
+  document.documentElement.lang = L.code; document.title = t("sheetTitle");
+  document.getElementById("pr").textContent = t("print");
+  var sel = document.getElementById("lg");
+  Object.keys(I18N).forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = I18N[c].name; o.selected = c === L.code; sel.appendChild(o); });
+  sel.onchange = function () { location.search = "?lang=" + sel.value; };
+  var site = location.protocol.indexOf("http") === 0 && !/^(127\.|localhost)/.test(location.host) ? location.host + location.pathname.replace(/fiche\.html$/, "") : "tokipona.alexandre-pinoteau.fr";
+  var head = function (n) { return "<header><span style='font-size:22pt'>🦝</span><h1>" + esc(t("sheetTitle")) + "<small>" + esc(n) + "</small></h1><div class='r'>" + esc(t("sheetSite")) + "<br><b>" + esc(site.replace(/\/$/, "")) + "</b></div></header>"; };
+  var colorOf = function (li) { for (var k = 0; k < TP.worlds.length; k++) if (TP.worlds[k].lessons.indexOf(li) >= 0) return TP.worlds[k].color; return "#888"; };
+  var row = function (w) { var long = w.length > 9; return '<div class="w' + (long ? " long" : "") + '">' + sp(w) + (long ? "<span><b>" + w + "</b> " + esc(g(w)) + "</span>" : "<b>" + w + "</b><span>" + esc(g(w)) + "</span>") + "</div>"; };
+  var h = '<section class="page">' + head(t("sheetWords")) + '<div class="cols">';
+  TP.lessons.forEach(function (les, li) {
+    h += '<div class="grp" style="--c:' + colorOf(li) + '"><h2>' + (li + 1) + ". " + esc(L.lessons[li].t) + "</h2>" + les.w.map(row).join("") + "</div>";
+  });
+  h += "</div></section>";
+  h += '<section class="page">' + head(t("sheetRules")) + '<div class="rules">';
+  h += '<div class="box"><h3>🔊 ' + esc(t("sheetSound")) + "</h3>" + esc(t("sheetSoundText")) + "</div>";
+  TP.lessons.forEach(function (les, li) {
+    if ([3, 8, 20, 21].indexOf(li) >= 0) return; // astuces sans règle : pas sur la fiche
+    (L.lessons[li].tips || []).forEach(function (tip) {
+      h += '<div class="rule" style="--c:' + colorOf(li) + '"><h3>' + esc(tip.h) + "</h3><p>" + tip.p + "</p>" +
+        (tip.ex || []).slice(0, 3).map(function (e) { return '<div class="ex">' + sp(e[0]) + "<b>" + esc(e[0]) + "</b><i>" + esc(e[1]) + "</i></div>"; }).join("") + "</div>";
+    });
+  });
+  var nums = [["wan", 1], ["tu", 2], ["tu wan", 3], ["tu tu", 4], ["luka", 5], ["luka wan", 6], ["luka tu", 7], ["luka tu wan", 8], ["luka tu tu", 9], ["luka luka", 10], ["mute", 20], ["ale", 100]];
+  h += '<div class="box"><h3>🔢 ' + esc(t("sheetNumbers")) + '</h3><div class="nums">' + nums.map(function (n) { return "<span><b>" + n[1] + "</b> " + n[0] + "</span>"; }).join("") + "</div></div>";
+  h += '<div class="box"><h3>💬 ' + esc(t("sheetPhrases")) + "</h3>" + L.phrases.map(function (e) { return '<div class="ex">' + sp(e[0]) + "<b>" + esc(e[0]) + "</b><i>" + esc(e[1]) + "</i></div>"; }).join("") + "</div>";
+  h += "</div><footer>" + L.ui.footer + "</footer></section>";
+  document.getElementById("out").innerHTML = h;
+  try { if (!/^(localhost|127\.)/.test(location.hostname)) { var st = JSON.parse(localStorage.getItem("tp-kids-v1") || "{}"); fetch("https://tokipona-api.alexandre-pinoteau.fr/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vid: st.vid, token: st.acct ? st.acct.token : undefined, type: "sheet", d: L.code }), keepalive: true }).catch(function () {}); } } catch (e) {}
+})();
+</script>
+</body>
+</html>
