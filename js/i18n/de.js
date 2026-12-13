@@ -14,7 +14,7 @@ window.I18N.de = {
     askName: "Wie heißt du?", namePh: "Dein Vorname", letsGo: "Los geht's!",
     listen: "Anhören", quit: "Beenden", next: "Weiter", gotIt: "Verstanden!", check: "Prüfen", close: "Schließen",
     tipTitle: "Der Trick", newWord: "Neues Wort!",
-    qMean: "Was bedeutet dieses Wort?", qWord: "Wie sagt man das auf Toki Pona?", qGlyph: "Welches Wort steckt in diesem Bild?",
+    qMean: "Was bedeutet dieses Wort?", qWord: "Wie sagt man das auf Toki Pona?", qGlyph: "Welches Wort schreibt man mit diesem Zeichen?",
     qPick: "Was bedeutet dieser Satz?", qBuild: "Baue diesen Satz auf Toki Pona", qMatch: "Verbinde jedes Wort mit seiner Bedeutung",
     oops: "Fast! Die richtige Antwort:",
     lessonDone: "Lektion geschafft!", perfect: "Perfekt!", youLearned: "Du kennst jetzt:", backMap: "Zurück zur Karte",
@@ -33,7 +33,7 @@ window.I18N.de = {
     diplomaProgress: "{n} von {total} Wörtern gelernt. Besiege das letzte Monster, dann bekommst du dein Diplom!", print: "Drucken",
     acctCreate: "Mein Konto anlegen", acctHave: "Ich habe schon ein Konto", acctSkip: "Ohne Konto spielen", codeTitle: "Dein Geheimcode", codeHelp: "Schreib dir diese drei Wörter in der richtigen Reihenfolge auf, oder male sie! Mit deinem Vornamen bekommst du damit deinen Fortschritt auf jedem Gerät zurück.", codeOk: "Notiert!", loginTitle: "Mein Konto wiederfinden", loginHelp: "Schreib deinen Vornamen und tippe dann deine drei geheimen Wörter in der richtigen Reihenfolge an.", loginGo: "Los", loginBad: "Name oder Code stimmt nicht. Versuch es noch mal!", loginSlow: "Zu viele Versuche. Warte eine Viertelstunde.", loginErr: "Der Server antwortet nicht. Versuch es später noch mal.", myCode: "Meinen Geheimcode zeigen", logout: "Spieler wechseln", noAcct: "Du spielst ohne Konto: Dein Fortschritt bleibt nur auf diesem Gerät.", privacy: "Mit einem Konto werden dein Vorname und dein Fortschritt auf dem Server der Seite gespeichert. Sonst nichts.", linkReady: "Hier ist dein geheimer Link, kopiere ihn:", shareBtn: "Senden",
     install: "App installieren", installTitle: "Die App auf deinem Handy", installHow: "Auf iPhone oder iPad: Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Auf Android: Öffne das Menü ⋮ des Browsers und dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.", offline: "Nach der Installation funktioniert die App auch ohne Internet.", worldLocked: "Besiege erst das Monster davor, um hier hineinzukommen",
-    footer: "Toki Pona wurde 2001 von Sonja Lang erfunden. Schrift für sitelen pona: nasin-nanpa von jan Itan (MIT-Lizenz). Mit ❤️ gemacht für neugierige Kinder.",
+    footer: "Toki Pona wurde 2001 von Sonja Lang erfunden. Schrift für sitelen pona: nasin-nanpa von jan Itan (MIT-Lizenz). Mit ❤️ gemacht für neugierige Kinder. Wortaufnahmen: jan Lakuse (CC BY 4.0).",
     sheetTitle: "toki pona: das Merkblatt", sheetSub: "Alle Wörter und alle Regeln auf zwei Seiten",
     sheetWords: "Die Wörter", sheetRules: "Die Regeln", sheetNumbers: "Die Zahlen", sheetPhrases: "Nützliche Sätze", sheetSound: "Aussprache",
     sheetSoundText: "Jeder Buchstabe klingt immer gleich, fast genau wie im Deutschen. j = wie in „ja“ · u = wie in „gut“ · s = immer scharf wie „ß“ · w = wie das englische „w“. Betont wird die erste Silbe.",
@@ -54,7 +54,7 @@ window.I18N.de = {
     insa: "innen, Bauch", jaki: "schmutzig, eklig, igitt", jan: "Mensch, jemand", jelo: "gelb", jo: "haben, halten",
     kala: "Fisch, Wassertier", kalama: "Geräusch, Ton, Lärm", kama: "kommen, ankommen, werden", kasi: "Pflanze, Gras, Baum", ken: "können, möglich",
     kepeken: "benutzen, mit (einem Werkzeug)", kili: "Obst, Gemüse", kiwen: "Stein, hart", ko: "Teig, Pulver, Sand", kon: "Luft, Wind, Geist",
-    kule: "Farbe", kulupu: "Gruppe, Team", kute: "Ohr, hören, zuhören", la: "(kündigt den Rahmen an: wenn…, falls…)", lape: "schlafen, sich ausruhen",
+    kule: "Farbe, bunt", kulupu: "Gruppe, Team", kute: "Ohr, hören, zuhören", la: "(kündigt den Rahmen an: wenn…, falls…)", lape: "schlafen, sich ausruhen",
     laso: "blau, grün", lawa: "Kopf, Chef, leiten", len: "Kleidung, Stoff", lete: "kalt", li: "(trennt das Subjekt von dem, was es tut)",
     lili: "klein, ein bisschen", linja: "Faden, Seil, Haar", lipu: "Blatt, Buch, Papier", loje: "rot", lon: "in, an, auf, da sein, wahr",
     luka: "Hand, Arm, 5", lukin: "schauen, sehen, Auge", lupa: "Loch, Tür, Fenster", ma: "Erde, Land, Boden", mama: "Eltern, Mama, Papa",
@@ -62,7 +62,7 @@ window.I18N.de = {
     moli: "tot, töten", monsi: "hinten, Rücken", mu: "(Tierlaut: miau, wau, muh)", mun: "Mond, Stern", musi: "spielen, Spiel, lustig",
     mute: "viel, sehr, 20", nanpa: "Zahl, Nummer", nasa: "komisch, verrückt, albern", nasin: "Weg, Straße, Art", nena: "Hügel, Berg, Beule, Nase",
     ni: "dieser, dies, das", nimi: "Wort, Name", noka: "Bein, Fuß", o: "(zum Rufen oder Befehlen)", olin: "lieben, lieb haben",
-    ona: "er, sie, es", open: "öffnen, anfangen", pakala: "kaputt machen, Fehler, Mist!", pali: "machen, arbeiten, bauen", palisa: "Stock, Ast",
+    ona: "er, sie, es", open: "öffnen, anfangen", pakala: "kaputt machen, Fehler, Mist!", pali: "arbeiten, bauen, machen", palisa: "Stock, Ast",
     pan: "Brot, Nudeln, Reis, Getreide", pana: "geben, schicken", pi: "„von“ (bündelt Wörter)", pilin: "Herz, fühlen, Gefühl", pimeja: "schwarz, dunkel",
     pini: "beenden, fertig, Ende", pipi: "Insekt, Krabbeltier", poka: "Seite, neben, mit", poki: "Kiste, Glas, Tasche", pona: "gut, nett, einfach",
     pu: "das offizielle Toki-Pona-Buch", sama: "gleich, wie", seli: "heiß, Feuer, kochen", selo: "Haut, Schale, Rand", seme: "was? welcher? wer?",
@@ -70,7 +70,7 @@ window.I18N.de = {
     sinpin: "vorne, Gesicht, Wand", sitelen: "Bild, malen, schreiben", sona: "wissen, kennen", soweli: "Tier (mit Fell)", suli: "groß, dick, wichtig",
     suno: "Sonne, Licht", supa: "Tisch, Bett, Stuhl", suwi: "süß, niedlich, Bonbon", tan: "von, aus, weil", taso: "aber, nur",
     tawa: "gehen, zu, für, sich bewegen", telo: "Wasser, Flüssigkeit", tenpo: "Zeit, Moment", toki: "sprechen, Sprache, hallo!", tomo: "Haus, Zimmer",
-    tu: "zwei, in zwei teilen", uta: "Mund", utala: "kämpfen, Kampf, Streit", walo: "weiß, hell",
+    tu: "zwei", uta: "Mund", utala: "kämpfen, Kampf, Streit", walo: "weiß, hell",
     wan: "eins, einzig", waso: "Vogel", wawa: "stark, mächtig, Energie", weka: "weg, fern, wegnehmen", wile: "wollen, brauchen",
     kijetesantakalu: "Waschbär", kin: "auch, wirklich", kipisi: "schneiden, Stück", ku: "das offizielle Wörterbuch", leko: "Block, Viereck, Treppe",
     meso: "mittel, nicht groß, nicht klein", misikeke: "Medizin", monsuta: "Monster, Angst", n: "hmm… (ich überlege)", namako: "Gewürz, Extra, Schmuck",
@@ -84,7 +84,7 @@ window.I18N.de = {
     { t: "Das kleine Wort li", tips: [
       { h: "li, das Zaunwort", p: "Zwischen dem, über den man spricht, und dem, was er tut, steht <b>li</b>. Ausnahme: Nach <b>mi</b> oder <b>sina</b> ganz allein kommt kein li.", ex: [["jan li toki.", "Ein Mensch spricht."], ["ona li pona.", "Sie ist nett."], ["mi suli.", "Ich bin groß. (kein li!)"]] } ] },
     { t: "Lecker! Das Wort e", tips: [
-      { h: "e, der Pfeil", p: "Das Wort <b>e</b> ist ein Pfeil: Es zeigt auf die Sache, mit der man etwas tut. Wer? <b>li</b> tut was? <b>e</b> mit wem oder was?", ex: [["mi moku e kala.", "Ich esse Fisch."], ["soweli li moku e telo.", "Das Tier trinkt Wasser."]] } ] },
+      { h: "e, der Pfeil", p: "Das Wort <b>e</b> ist ein Pfeil: Es zeigt auf die Sache, mit der man etwas tut. Die Reihenfolge ist immer gleich: wer, dann <b>li</b>, dann was er tut, dann <b>e</b>, dann die Sache.", ex: [["mi moku e kala.", "Ich esse Fisch."], ["soweli li moku e telo.", "Das Tier trinkt Wasser."]] } ] },
     { t: "Ich habe, ich sehe, ich mag", tips: [
       { h: "Ein Wort, viele Bedeutungen", p: "In Toki Pona bedeutet ein Wort viele ähnliche Dinge. <b>lukin</b> ist das Auge, sehen, schauen. <b>moku</b> ist essen, trinken, das Essen. Der Satz hilft dir beim Raten!", ex: [["mi lukin e waso.", "Ich schaue den Vogel an."], ["mi olin e sina.", "Ich hab dich lieb."]] } ] },
     { t: "Die Familie und das Haus", tips: [
@@ -101,11 +101,11 @@ window.I18N.de = {
     { t: "Heiß und kalt", tips: [
       { h: "Wort-Rezepte", p: "Misch die Wörter wie Zutaten.", ex: [["ko lete", "der Schnee (kaltes Pulver)"], ["telo seli", "ein heißes Getränk"], ["lupa tomo", "die Tür, das Fenster (Loch im Haus)"], ["telo sewi", "der Regen (Himmelswasser)"]] } ] },
     { t: "Die Farben", tips: [
-      { h: "Fünf Farben reichen", p: "<b>laso</b> bedeutet blau UND grün. Die anderen Farben mischst du, wie beim Malen!", ex: [["loje jelo", "orange (rot gelb)"], ["laso loje", "lila (blau rot)"], ["kasi li laso.", "Die Pflanze ist grün."], ["sewi li laso.", "Der Himmel ist blau."]] } ] },
+      { h: "Fünf Farben reichen", p: "<b>laso</b> bedeutet blau UND grün. Die anderen Farben mischst du, wie beim Malen! Genauer wird es mit einem Wort dazu: <b>laso kasi</b> ist das laso der Pflanzen (grün), <b>laso sewi</b> das des Himmels (blau).", ex: [["loje jelo", "orange (rot gelb)"], ["laso loje", "lila (blau rot)"], ["kasi li laso.", "Die Pflanze ist grün."], ["sewi li laso.", "Der Himmel ist blau."]] } ] },
     { t: "Tiere und Monster", tips: [
       { h: "Die Tiere", p: "Es gibt fünf Familien: <b>soweli</b> (mit Fell), <b>waso</b> (Vögel), <b>kala</b> (im Wasser), <b>akesi</b> (Reptilien), <b>pipi</b> (Insekten). Und das längste Wort der Sprache, ein Witz, der berühmt wurde: <b>kijetesantakalu</b>, der Waschbär. Das bin ich!", ex: [["akesi suli", "ein Dinosaurier, ein Drache"], ["mi alasa e monsuta.", "Ich jage das Monster."]] } ] },
     { t: "Hier und dort", tips: [
-      { h: "Wo? Wohin? Woher?", p: "<b>lon</b> = in, an (wo man ist). <b>tawa</b> = zu, nach (wohin man geht). <b>tan</b> = von, aus (woher man kommt). Sie stehen direkt vor dem Ort, ohne li und ohne e.", ex: [["mi lon tomo.", "Ich bin zu Hause."], ["mi tawa tomo sina.", "Ich gehe zu dir nach Hause."], ["mi tawa!", "Tschüss! (ich gehe)"]] } ] },
+      { h: "Wo? Wohin? Woher?", p: "<b>lon</b> = in, an (wo man ist). <b>tawa</b> = zu, nach (wohin man geht). <b>tan</b> = von, aus (woher man kommt). Sie stehen direkt vor dem Ort, ohne li und ohne e. <b>kama</b> (kommen) geht genauso: mi kama tan tomo, nie mit e.", ex: [["mi lon tomo.", "Ich bin zu Hause."], ["mi tawa tomo sina.", "Ich gehe zu dir nach Hause."], ["mi tawa!", "Tschüss! (ich gehe)"]] } ] },
     { t: "Drauf, drunter, drin", tips: [
       { h: "lon + ein Platz", p: "Wenn du es genau sagen willst, kommt nach <b>lon</b> die Seite: insa (in), poka (neben), monsi (hinter), sinpin (vor), anpa (unter), sewi (über).", ex: [["soweli li lon insa poki.", "Das Tier ist in der Kiste."], ["mi lon poka sina.", "Ich bin neben dir."]] } ] },
     { t: "Der Körper", tips: [

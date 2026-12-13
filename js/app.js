@@ -114,7 +114,7 @@
   let voices = [];
   const loadVoices = () => { try { voices = speechSynthesis.getVoices(); } catch (e) { voices = []; } };
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-  function speak(tp) {
+  function speakTts(tp) {
     if (!S.sound || !("speechSynthesis" in window)) return;
     const words = norm(tp);
     const find = (p) => voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(p));
@@ -125,7 +125,31 @@
     else return;
     try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = 0.8; speechSynthesis.speak(u); } catch (e) { /* muet */ }
   }
-  const canSpeak = () => "speechSynthesis" in window;
+  // Voix : les mots enregistrés par jan Lakuse (audio/<mot>.mp3, CC BY 4.0), joués l'un après l'autre.
+  // S'il en manque un (hors ligne, mot sans enregistrement), repli sur la voix de synthèse du navigateur.
+  const wbufs = {}; let sayId = 0, saySrc = null;
+  const NOREC = new Set(["ku", "kokosila"]); // pas d'enregistrement : voix de synthèse
+  function wordBuf(w) {
+    if (NOREC.has(w)) return Promise.reject(new Error("absent"));
+    if (!wbufs[w]) wbufs[w] = fetch(`audio/${w}.mp3`).then((r) => { if (!r.ok) throw new Error("absent"); return r.arrayBuffer(); }).then((a) => new Promise((ok, ko) => actx.decodeAudioData(a, ok, ko)));
+    wbufs[w].catch(() => { delete wbufs[w]; });
+    return wbufs[w];
+  }
+  function stopSay() { sayId++; try { if (saySrc) saySrc.stop(); } catch (e) { /* rien */ } saySrc = null; try { speechSynthesis.cancel(); } catch (e) { /* rien */ } }
+  async function speak(tp) {
+    if (!S.sound) return;
+    stopSay(); const id = sayId, words = norm(tp);
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      const list = await Promise.all(words.map(wordBuf));
+      for (const b of list) {
+        if (id !== sayId) return;
+        await new Promise((ok) => { const src = actx.createBufferSource(); src.buffer = b; src.connect(actx.destination); src.onended = ok; saySrc = src; src.start(); });
+      }
+    } catch (e) { if (id === sayId) speakTts(tp); }
+  }
+  const canSpeak = () => true;
 
   /* ---------- progression ---------- */
   const DAY = 86400000, GAP = [0, 0, 1, 2, 4, 8, 16];
@@ -440,6 +464,8 @@
     feedback(ok, s, w ? `${sp(w)} <b>${w}</b> = ${TP.emoji[w]} ${esc(gloss(w))}` : (ok ? "" : esc(btn.parentNode.querySelector(".good").textContent.slice(1))));
     if (w) speak(w);
   }
+  // D'autres façons justes de dire la même phrase : acceptées elles aussi.
+  const ALT = { "ni li nanpa seme": ["nanpa ni li seme"], "mama mije li pali": ["mama li pali"], "mama meli li jo e ilo toki": ["mama li jo e ilo toki"], "mi en sina li musi": ["sina en mi li musi"] };
   function wireBuild(s) {
     const ans = $("#answer"), tiles = $("#tiles"), check = $("#check"); let picked = [];
     const redraw = () => {
@@ -451,7 +477,8 @@
     ans.onclick = (e) => { const b = e.target.closest(".tile"); if (!b || check.dataset.done) return; picked.splice(+b.dataset.k, 1); redraw(); };
     check.onclick = () => {
       check.dataset.done = "1";
-      const ok = picked.map((i) => s.tiles[i]).join(" ") === s.words.join(" ");
+      const got = picked.map((i) => s.tiles[i]).join(" "), want = s.words.join(" ");
+      const ok = got === want || (ALT[want] || []).includes(got);
       feedback(ok, s, `<span class="glyphline">${sp(s.sent)}</span> <b>${esc(s.sent)}</b>`); speak(s.sent);
     };
   }
@@ -635,7 +662,7 @@
   const go = (h) => { if (location.hash === "#/" + h) route(); else location.hash = "#/" + h; };
   function route() {
     document.querySelectorAll(".modal").forEach((m) => m.remove());
-    try { speechSynthesis.cancel(); } catch (e) { /* rien */ }
+    stopSay();
     const [, v, arg] = location.hash.split("/");
     document.documentElement.lang = L.code; document.title = t("appTitle");
     const bw = v === "lesson" ? TP.worlds[worldOf(+arg)] : v === "boss" ? TP.worlds[+arg] : null; setBiome(bw ? bw.id : "");

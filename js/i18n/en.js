@@ -4,7 +4,7 @@ window.I18N.en = {
   ui: {
     appTitle: "toki lili · learn toki pona by playing",
     hello: "toki!", helloName: "toki, jan {name}!",
-    pitch: "I'm Kije the raccoon. Toki pona is a language with only 135 words. Want to learn it with me?",
+    pitch: "I'm Kije the raccoon. toki pona is a language with only 135 words. Want to learn it with me?",
     welcomeBack: "Good to see you again! Shall we go on with the adventure?",
     allDone: "You finished everything. You speak toki pona! sina epiku!",
     stars: "stars", streak: "days in a row", words: "words learned", level: "level",
@@ -14,7 +14,7 @@ window.I18N.en = {
     askName: "What's your name?", namePh: "Your first name", letsGo: "Let's go!",
     listen: "Listen", quit: "Quit", next: "Next", gotIt: "Got it!", check: "Check", close: "Close",
     tipTitle: "The trick to know", newWord: "New word!",
-    qMean: "What does this word mean?", qWord: "How do you say it in toki pona?", qGlyph: "Which word is hiding in this drawing?",
+    qMean: "What does this word mean?", qWord: "How do you say it in toki pona?", qGlyph: "Which word is written with this sign?",
     qPick: "What does this sentence mean?", qBuild: "Build this sentence in toki pona", qMatch: "Match each word with its meaning",
     oops: "Almost! The right answer:",
     lessonDone: "Lesson done!", perfect: "Perfect!", youLearned: "Now you know:", backMap: "Back to the map",
@@ -28,12 +28,12 @@ window.I18N.en = {
     secretGot: "Someone sent you a secret message:", decode: "Decode", secretReply: "Write my reply",
     yourName: "Your first name", language: "Language", sound: "Sounds and voice", unlockAll: "Open all the lessons",
     reset: "Start all over again", resetConfirm: "Erase all your progress?",
-    diplomaTitle: "Toki pona diploma", diplomaPartial: "Diploma in progress…",
+    diplomaTitle: "toki pona diploma", diplomaPartial: "Diploma in progress…",
     diplomaText: "has beaten all the monsters and knows all the words of toki pona.",
     diplomaProgress: "{n} words learned out of {total}. Beat the last monster to win your diploma!", print: "Print",
     acctCreate: "Create my account", acctHave: "I already have an account", acctSkip: "Play without an account", codeTitle: "Your secret code", codeHelp: "Write down these three words in order, or draw them! With your first name, they bring your progress back on any device.", codeOk: "Got it!", loginTitle: "Find my account", loginHelp: "Type your first name, then tap your three secret words in order.", loginGo: "Enter", loginBad: "Wrong name or code. Try again!", loginSlow: "Too many tries. Wait fifteen minutes.", loginErr: "The server is not answering. Try again later.", myCode: "See my secret code", logout: "Switch player", noAcct: "You are playing without an account: your progress stays on this device only.", privacy: "With an account, your first name and your progress are kept on the site's server. Nothing else.", linkReady: "Here is your secret link, copy it:", shareBtn: "Send",
     install: "Install the app", installTitle: "The app on your phone", installHow: "On iPhone or iPad: tap the Share button, then “Add to Home Screen”. On Android: open the browser's ⋮ menu, then “Install app” or “Add to Home screen”.", offline: "Once installed, the app works even without the Internet.", worldLocked: "Beat the monster before to get in here",
-    footer: "Toki pona was invented by Sonja Lang in 2001. Sitelen pona font: nasin-nanpa, by jan Itan (MIT license). Site made with ❤️ for curious kids.",
+    footer: "toki pona was invented by Sonja Lang in 2001. Sitelen pona font: nasin-nanpa, by jan Itan (MIT license). Site made with ❤️ for curious kids. Word recordings: jan Lakuse (CC BY 4.0).",
     sheetTitle: "toki pona: the cheat sheet", sheetSub: "All the words and all the rules on two pages",
     sheetWords: "The words", sheetRules: "The rules", sheetNumbers: "The numbers", sheetPhrases: "Useful phrases", sheetSound: "Pronunciation",
     sheetSoundText: "Each letter always sounds the same. j = \"y\" in yes · a = \"ah\" · e = \"eh\" · i = \"ee\" · o = \"oh\" · u = \"oo\". Say the first syllable a bit louder.",
@@ -54,7 +54,7 @@ window.I18N.en = {
     insa: "inside, belly", jaki: "dirty, gross, yuck", jan: "person, somebody", jelo: "yellow", jo: "to have, to hold",
     kala: "fish, water animal", kalama: "noise, sound", kama: "to come, arrive, become", kasi: "plant, grass, tree", ken: "can, possible",
     kepeken: "to use, with (a tool)", kili: "fruit, vegetable", kiwen: "stone, rock, hard", ko: "paste, powder, sand", kon: "air, wind, spirit",
-    kule: "color", kulupu: "group, team", kute: "ear, to listen, to hear", la: "(sets the scene: if…, when…)", lape: "to sleep, to rest",
+    kule: "color, colorful", kulupu: "group, team", kute: "ear, to listen, to hear", la: "(sets the scene: if…, when…)", lape: "to sleep, to rest",
     laso: "blue, green", lawa: "head, leader, to lead", len: "clothes, cloth", lete: "cold", li: "(separates the subject from what it does)",
     lili: "small, a little", linja: "string, rope, hair", lipu: "sheet, book, paper", loje: "red", lon: "at, in, on, to be there, true",
     luka: "hand, arm, 5", lukin: "to look, to see, eye", lupa: "hole, door, window", ma: "land, country, ground", mama: "parent, mom, dad",
@@ -62,7 +62,7 @@ window.I18N.en = {
     moli: "dead, to kill", monsi: "behind, back", mu: "(animal noise: meow, woof, moo)", mun: "moon, star", musi: "to play, game, fun",
     mute: "many, a lot, very, 20", nanpa: "number", nasa: "weird, crazy, silly", nasin: "path, road, way", nena: "bump, hill, mountain, nose",
     ni: "this, that", nimi: "word, name", noka: "leg, foot", o: "(to call someone or give an order)", olin: "to love (someone)",
-    ona: "he, she, it, they", open: "to open, to start", pakala: "to break, mistake, oops!", pali: "to do, to work, to make", palisa: "stick, branch",
+    ona: "he, she, it, they", open: "to open, to start", pakala: "to break, mistake, oops!", pali: "to work, to make, to do", palisa: "stick, branch",
     pan: "bread, pasta, rice, grain", pana: "to give, to send", pi: "\"of\" (groups words together)", pilin: "heart, to feel, feeling", pimeja: "black, dark",
     pini: "to finish, done, end", pipi: "bug, insect", poka: "side, next to, with", poki: "box, cup, bag", pona: "good, nice, kind, simple",
     pu: "the official toki pona book", sama: "same, like", seli: "hot, fire, to cook", selo: "skin, bark, edge", seme: "what? which? who?",
@@ -70,7 +70,7 @@ window.I18N.en = {
     sinpin: "front, face, wall", sitelen: "drawing, to write, picture", sona: "to know", soweli: "animal (with fur)", suli: "big, tall, important",
     suno: "sun, light", supa: "table, bed, chair", suwi: "sweet, cute, candy", tan: "from, because", taso: "but, only",
     tawa: "to go, to, for, to move", telo: "water, liquid", tenpo: "time, moment", toki: "to talk, language, hello!", tomo: "house, room",
-    tu: "two, to split in two", uta: "mouth", utala: "to fight, battle", walo: "white, light-colored",
+    tu: "two", uta: "mouth", utala: "to fight, battle", walo: "white, light-colored",
     wan: "one, only one", waso: "bird", wawa: "strong, powerful, energy", weka: "gone, far away, to remove", wile: "to want, to need",
     kijetesantakalu: "raccoon", kin: "too, also, really", kipisi: "to cut, piece", ku: "the official dictionary", leko: "block, square, stairs",
     meso: "medium, not big not small", misikeke: "medicine", monsuta: "monster, fear", n: "hmm… (I'm thinking)", namako: "spice, extra, decoration",
@@ -79,12 +79,12 @@ window.I18N.en = {
   },
   lessons: [
     { t: "Saying hello", tips: [
-      { h: "A tiny language", p: "Toki pona has only 135 words. No verb endings, no plurals, no \"the\" or \"a\". Each letter always sounds the same: <b>j</b> sounds like the \"y\" in yes, and the vowels sound like in Spanish: <b>a</b> = ah, <b>e</b> = eh, <b>i</b> = ee, <b>o</b> = oh, <b>u</b> = oo.", ex: [["toki!", "Hello!"], ["toki pona", "the good language (toki = language, pona = good)"]] },
+      { h: "A tiny language", p: "toki pona has only 135 words. No verb endings, no plurals, no \"the\" or \"a\". Each letter always sounds the same: <b>j</b> sounds like the \"y\" in yes, and the vowels sound like in Spanish: <b>a</b> = ah, <b>e</b> = eh, <b>i</b> = ee, <b>o</b> = oh, <b>u</b> = oo.", ex: [["toki!", "Hello!"], ["toki pona", "the good language (toki = language, pona = good)"]] },
       { h: "No verb \"to be\"", p: "To say \"I am good\", you just put the two words side by side: <b>mi pona</b>. That's it!", ex: [["mi pona.", "I'm fine."], ["sina pona.", "You are nice."]] } ] },
     { t: "The little word li", tips: [
       { h: "li, the fence word", p: "Between who you are talking about and what they do, you put <b>li</b>. One exception: after <b>mi</b> or <b>sina</b> all alone, no li.", ex: [["jan li toki.", "A person is talking."], ["ona li pona.", "She is nice."], ["mi suli.", "I am big. (no li!)"]] } ] },
     { t: "Yum! The word e", tips: [
-      { h: "e, the arrow", p: "The word <b>e</b> is an arrow: it points to the thing you act on. Who? <b>li</b> does what? <b>e</b> to what?", ex: [["mi moku e kala.", "I eat fish."], ["soweli li moku e telo.", "The animal drinks water."]] } ] },
+      { h: "e, the arrow", p: "The word <b>e</b> is an arrow: it points to the thing you act on. The order is always the same: who, then <b>li</b>, then what they do, then <b>e</b>, then the thing.", ex: [["mi moku e kala.", "I eat fish."], ["soweli li moku e telo.", "The animal drinks water."]] } ] },
     { t: "I have, I see, I love", tips: [
       { h: "One word, lots of meanings", p: "In toki pona, one word means lots of things that are close together. <b>lukin</b> is the eye, to see, to look. <b>moku</b> is to eat, to drink, food. The sentence helps you guess!", ex: [["mi lukin e waso.", "I am looking at the bird."], ["mi olin e sina.", "I love you."]] } ] },
     { t: "Family and home", tips: [
@@ -101,11 +101,11 @@ window.I18N.en = {
     { t: "Hot and cold", tips: [
       { h: "Word recipes", p: "Mix words like ingredients.", ex: [["ko lete", "snow (cold powder)"], ["telo seli", "a hot drink"], ["lupa tomo", "door, window (house hole)"], ["telo sewi", "rain (sky water)"]] } ] },
     { t: "Colors", tips: [
-      { h: "Five colors are enough", p: "<b>laso</b> means blue AND green. For other colors, you mix, just like with paint!", ex: [["loje jelo", "orange (red yellow)"], ["laso loje", "purple (blue red)"], ["kasi li laso.", "The plant is green."], ["sewi li laso.", "The sky is blue."]] } ] },
+      { h: "Five colors are enough", p: "<b>laso</b> means blue AND green. For other colors, you mix, just like with paint! To be exact, add a word: <b>laso kasi</b> is the laso of plants (green), <b>laso sewi</b> the laso of the sky (blue).", ex: [["loje jelo", "orange (red yellow)"], ["laso loje", "purple (blue red)"], ["kasi li laso.", "The plant is green."], ["sewi li laso.", "The sky is blue."]] } ] },
     { t: "Beasts and monsters", tips: [
       { h: "Animals", p: "There are five families: <b>soweli</b> (with fur), <b>waso</b> (birds), <b>kala</b> (in the water), <b>akesi</b> (reptiles), <b>pipi</b> (bugs). And the longest word in the language, a joke that became famous: <b>kijetesantakalu</b>, the raccoon. That's me!", ex: [["akesi suli", "a dinosaur, a dragon"], ["mi alasa e monsuta.", "I am hunting the monster."]] } ] },
     { t: "Here and there", tips: [
-      { h: "Where? Where to? Where from?", p: "<b>lon</b> = at, in (where you are). <b>tawa</b> = to (where you are going). <b>tan</b> = from (where you come from). Put them right before the place, with no li or e.", ex: [["mi lon tomo.", "I am at home."], ["mi tawa tomo sina.", "I am going to your house."], ["mi tawa!", "Goodbye! (I'm leaving)"]] } ] },
+      { h: "Where? Where to? Where from?", p: "<b>lon</b> = at, in (where you are). <b>tawa</b> = to (where you are going). <b>tan</b> = from (where you come from). Put them right before the place, with no li or e. <b>kama</b> (to come) works the same way: mi kama tan tomo, never with e.", ex: [["mi lon tomo.", "I am at home."], ["mi tawa tomo sina.", "I am going to your house."], ["mi tawa!", "Goodbye! (I'm leaving)"]] } ] },
     { t: "On, under, inside", tips: [
       { h: "lon + a place", p: "To be exact, say <b>lon</b> and then the side: insa (inside), poka (next to), monsi (behind), sinpin (in front), anpa (under), sewi (above).", ex: [["soweli li lon insa poki.", "The animal is in the box."], ["mi lon poka sina.", "I am next to you."]] } ] },
     { t: "The body", tips: [
