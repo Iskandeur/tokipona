@@ -645,7 +645,7 @@
     $("#rs").onclick = () => { if (confirm(t("resetConfirm"))) { const keep = { lang: S.lang, name: S.name, sound: S.sound, vid: S.vid, acct: S.acct, done: {}, boss: {}, srs: {}, streak: { d: "", n: 0 } }; S = Object.assign({}, def, keep); save(); go(""); } };
   }
   function viewDiploma() {
-    const n = learned().length, full = S.boss[TP.worlds.length - 1];
+    const n = learned().length, full = TP.worlds.every((_, i) => S.boss[i]);
     app.innerHTML = `<main class="page"><div class="diploma ${full ? "" : "partial"}">
       <div class="dtop">${sp("lipu sona")}</div><h1>${esc(full ? t("diplomaTitle") : t("diplomaPartial"))}</h1>
       <p class="dname">jan ${esc(S.name || "…")}</p>
