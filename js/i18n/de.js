@@ -33,7 +33,7 @@ window.I18N.de = {
     diplomaProgress: "{n} von {total} Wörtern gelernt. Besiege alle Monster, dann bekommst du dein Diplom!", print: "Drucken",
     acctCreate: "Mein Konto anlegen", acctHave: "Ich habe schon ein Konto", acctSkip: "Ohne Konto spielen", codeTitle: "Dein Geheimcode", codeHelp: "Schreib dir diese drei Wörter in der richtigen Reihenfolge auf, oder male sie! Mit deinem Vornamen bekommst du damit deinen Fortschritt auf jedem Gerät zurück.", codeOk: "Notiert!", loginTitle: "Mein Konto wiederfinden", loginHelp: "Schreib deinen Vornamen und tippe dann deine drei geheimen Wörter in der richtigen Reihenfolge an.", loginGo: "Los", loginBad: "Name oder Code stimmt nicht. Versuch es noch mal!", loginSlow: "Zu viele Versuche. Warte eine Viertelstunde.", loginErr: "Der Server antwortet nicht. Versuch es später noch mal.", myCode: "Meinen Geheimcode zeigen", logout: "Spieler wechseln", noAcct: "Du spielst ohne Konto: Dein Fortschritt bleibt nur auf diesem Gerät.", privacy: "Mit einem Konto werden dein Vorname und dein Fortschritt auf dem Server der Seite gespeichert. Sonst nichts.", linkReady: "Hier ist dein geheimer Link, kopiere ihn:", shareBtn: "Senden",
     install: "App installieren", installTitle: "Die App auf deinem Handy", installHow: "Auf iPhone oder iPad: Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Auf Android: Öffne das Menü ⋮ des Browsers und dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.", offline: "Nach der Installation funktioniert die App auch ohne Internet.", worldLocked: "Besiege erst das Monster davor, um hier hineinzukommen",
-    footer: "Toki Pona wurde 2001 von Sonja Lang erfunden. Schrift für sitelen pona: nasin-nanpa von jan Itan (MIT-Lizenz). Mit ❤️ gemacht für neugierige Kinder. Wortaufnahmen: jan Lakuse (CC BY 4.0).",
+    footer: "Toki Pona wurde 2001 von Sonja Lang erfunden. Schrift für sitelen pona: nasin-nanpa von jan Itan (MIT-Lizenz). Mit ❤️ gemacht für neugierige Kinder. Wortaufnahmen: jan Lakuse (CC BY 4.0; ku, kokosila: lipu Linku, CC BY-SA 4.0).",
     sheetTitle: "toki pona: das Merkblatt", sheetSub: "Alle Wörter und alle Regeln auf zwei Seiten",
     sheetWords: "Die Wörter", sheetRules: "Die Regeln", sheetNumbers: "Die Zahlen", sheetPhrases: "Nützliche Sätze", sheetSound: "Aussprache",
     sheetSoundText: "Jeder Buchstabe klingt immer gleich, fast genau wie im Deutschen. j = wie in „ja“ · u = wie in „gut“ · s = immer scharf wie „ß“ · w = wie das englische „w“. Betont wird die erste Silbe.",
@@ -58,7 +58,7 @@ window.I18N.de = {
     laso: "blau, grün", lawa: "Kopf, Chef, leiten", len: "Kleidung, Stoff", lete: "kalt", li: "(trennt das Subjekt von dem, was es tut)",
     lili: "klein, ein bisschen", linja: "Faden, Seil, Haar", lipu: "Blatt, Buch, Papier", loje: "rot", lon: "in, an, auf, da sein, wahr",
     luka: "Hand, Arm, 5", lukin: "schauen, sehen, Auge", lupa: "Loch, Tür, Fenster", ma: "Erde, Land, Boden", mama: "Eltern, Mama, Papa",
-    mani: "Geld", meli: "Frau, Mädchen", mi: "ich, wir", mije: "Mann, Junge", moku: "essen, trinken, Essen",
+    mani: "Geld, Reichtum, Vieh", meli: "Frau, Mädchen", mi: "ich, wir", mije: "Mann, Junge", moku: "essen, trinken, Essen",
     moli: "tot, töten", monsi: "hinten, Rücken", mu: "(Tierlaut: miau, wau, muh)", mun: "Mond, Stern", musi: "spielen, Spiel, lustig",
     mute: "viel, sehr, 20", nanpa: "Zahl, Nummer", nasa: "komisch, verrückt, albern", nasin: "Weg, Straße, Art", nena: "Hügel, Berg, Beule, Nase",
     ni: "dieser, dies, das", nimi: "Wort, Name", noka: "Bein, Fuß", o: "(zum Rufen oder Befehlen)", olin: "lieben, lieb haben",
@@ -70,12 +70,12 @@ window.I18N.de = {
     sinpin: "vorne, Gesicht, Wand", sitelen: "Bild, malen, schreiben", sona: "wissen, kennen", soweli: "Tier (mit Fell)", suli: "groß, dick, wichtig",
     suno: "Sonne, Licht", supa: "Tisch, Bett, Stuhl", suwi: "süß, niedlich, Bonbon", tan: "von, aus, weil", taso: "aber, nur",
     tawa: "gehen, zu, für, sich bewegen", telo: "Wasser, Flüssigkeit", tenpo: "Zeit, Moment", toki: "sprechen, Sprache, hallo!", tomo: "Haus, Zimmer",
-    tu: "zwei", uta: "Mund", utala: "kämpfen, Kampf, Streit", walo: "weiß, hell",
+    tu: "zwei", uta: "Mund", utala: "kämpfen, Kampf, Herausforderung", walo: "weiß, hell",
     wan: "eins, einzig", waso: "Vogel", wawa: "stark, mächtig, Energie", weka: "weg, fern, wegnehmen", wile: "wollen, brauchen",
     kijetesantakalu: "Waschbär", kin: "auch, wirklich", kipisi: "schneiden, Stück", ku: "das offizielle Wörterbuch", leko: "Block, Viereck, Treppe",
     meso: "mittel, nicht groß, nicht klein", misikeke: "Medizin", monsuta: "Monster, Angst", n: "hmm… (ich überlege)", namako: "Gewürz, Extra, Schmuck",
     soko: "Pilz", epiku: "episch, großartig", jasima: "Spiegel, Spiegelbild, Gegenteil", kokosila: "mitten im Toki Pona eine andere Sprache sprechen",
-    lanpan: "nehmen, fangen, klauen", oko: "Auge"
+    lanpan: "nehmen, fangen, klauen", oko: "Auge (viele sagen einfach lukin)"
   },
   lessons: [
     { t: "Hallo sagen", tips: [
@@ -111,14 +111,14 @@ window.I18N.de = {
     { t: "Der Körper", tips: [
       { h: "Von Kopf bis Fuß", p: "Wieder Rezepte: Die Haare sind die Fäden vom Kopf.", ex: [["linja lawa", "die Haare"], ["sijelo mi li pona.", "Ich bin gesund."], ["luka", "die Hand… und auch die Zahl 5 (fünf Finger!)"]] } ] },
     { t: "Befehle geben", tips: [
-      { h: "o!", p: "Wenn jemand etwas tun soll, fängst du mit <b>o</b> an. Wenn du jemanden rufst, kommt o nach dem Namen.", ex: [["o kama!", "Komm!"], ["o lape pona!", "Schlaf gut!"], ["jan Kije o!", "He, Kije!"], ["pakala!", "Mist!"]] } ] },
+      { h: "o!", p: "Wenn jemand etwas tun soll, fängst du mit <b>o</b> an. Wenn du jemanden rufst, kommt o nach dem Namen.", ex: [["o kama!", "Komm!"], ["o lape pona!", "Schlaf gut!"], ["jan pona o!", "He, Freund!"], ["pakala!", "Mist!"]] } ] },
     { t: "pi, das Klebewort", tips: [
       { h: "pi bündelt", p: "Normalerweise beschreibt jedes Wort das erste. <b>pi</b> klebt die Wörter zusammen, die danach kommen. Das ist wie „von“ im Deutschen.", ex: [["tomo jan lili", "kleines Haus von jemandem"], ["tomo pi jan lili", "das Haus vom Kind (jan lili bleibt zusammen)"]] },
       { h: "en = und", p: "<b>en</b> verbindet zwei Subjekte.", ex: [["mi en sina li musi.", "Du und ich, wir spielen."]] } ] },
     { t: "Zählen", tips: [
       { h: "Wir rechnen plus", p: "wan = 1, tu = 2, luka = 5, mute = 20, ale = 100. Du stellst die Zahlen hintereinander und zählst sie zusammen. Die Zahl kommt nach der Sache, andersherum als im Deutschen.", ex: [["tu wan", "3 (2 + 1)"], ["luka tu tu", "9 (5 + 2 + 2)"], ["soweli tu", "zwei Tiere"], ["nanpa wan", "Nummer eins, der Erste"]] } ] },
     { t: "Die Zeit und la", tips: [
-      { h: "la baut die Bühne", p: "Was vor <b>la</b> steht, ist der Rahmen für den Satz: wann, oder unter welcher Bedingung.", ex: [["tenpo ni la mi moku.", "Jetzt esse ich."], ["tenpo pini la…", "früher, in der Vergangenheit…"], ["tenpo kama la…", "später, in der Zukunft…"], ["tenpo suno", "der Tag"], ["tenpo pimeja", "die Nacht"]] } ] },
+      { h: "la baut die Bühne", p: "Was vor <b>la</b> steht, ist der Rahmen für den Satz: wann, oder unter welcher Bedingung.", ex: [["tenpo ni la mi moku.", "Jetzt esse ich."], ["tenpo pini la…", "früher, in der Vergangenheit…"], ["tenpo kama la…", "später, in der Zukunft…"], ["tenpo suno", "der Tag"], ["tenpo pimeja", "die Nacht"], ["sina wile la o kama.", "Wenn du willst, komm."], ["mi la ni li pona.", "Für mich ist das gut."]] } ] },
     { t: "Lecker oder igitt?", tips: [
       { h: "Deine Meinung sagen", p: "Mit <b>pona tawa mi</b> (gut für mich) sagst du, was du magst.", ex: [["ni li pona tawa mi.", "Das mag ich."], ["kalama musi", "die Musik (lustiges Geräusch)"], ["ni li jaki a!", "Igitt!"]] } ] },
     { t: "Die seltenen Wörter", tips: [

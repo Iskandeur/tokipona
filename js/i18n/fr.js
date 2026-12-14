@@ -33,7 +33,7 @@ window.I18N.fr = {
     diplomaProgress: "{n} mots appris sur {total}. Bats tous les monstres pour gagner ton diplôme !", print: "Imprimer",
     acctCreate: "Créer mon compte", acctHave: "J'ai déjà un compte", acctSkip: "Jouer sans compte", codeTitle: "Ton code secret", codeHelp: "Note ces trois mots dans l'ordre, ou dessine-les ! Avec ton prénom, ils te rendent ta progression sur n'importe quel appareil.", codeOk: "C'est noté !", loginTitle: "Retrouver mon compte", loginHelp: "Écris ton prénom, puis touche tes trois mots secrets dans l'ordre.", loginGo: "Entrer", loginBad: "Prénom ou code incorrect. Réessaie !", loginSlow: "Trop d'essais. Attends un quart d'heure.", loginErr: "Le serveur ne répond pas. Réessaie plus tard.", myCode: "Voir mon code secret", logout: "Changer de joueur", noAcct: "Tu joues sans compte : ta progression reste sur cet appareil seulement.", privacy: "Avec un compte, ton prénom et ta progression sont gardés sur le serveur du site. Rien d'autre.", linkReady: "Voici ton lien secret, copie-le :", shareBtn: "Envoyer",
     install: "Installer l'appli", installTitle: "L'appli sur ton téléphone", installHow: "Sur iPhone ou iPad : touche le bouton Partager, puis « Sur l'écran d'accueil ». Sur Android : ouvre le menu ⋮ du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».", offline: "Une fois installée, l'appli marche même sans Internet.", worldLocked: "Bats le monstre d'avant pour entrer ici",
-    footer: "Le toki pona a été inventé par Sonja Lang en 2001. Police sitelen pona : nasin-nanpa, de jan Itan (licence MIT). Site fait avec ❤️ pour les enfants curieux. Voix des mots : jan Lakuse (CC BY 4.0).",
+    footer: "Le toki pona a été inventé par Sonja Lang en 2001. Police sitelen pona : nasin-nanpa, de jan Itan (licence MIT). Site fait avec ❤️ pour les enfants curieux. Voix des mots : jan Lakuse (CC BY 4.0; ku, kokosila: lipu Linku, CC BY-SA 4.0).",
     sheetTitle: "toki pona : la fiche", sheetSub: "Tous les mots et toutes les règles sur deux pages",
     sheetWords: "Les mots", sheetRules: "Les règles", sheetNumbers: "Les nombres", sheetPhrases: "Phrases utiles", sheetSound: "Prononciation",
     sheetSoundText: "Chaque lettre se prononce toujours pareil. j = « y » de yoyo · u = « ou » · e = « é » · s = « ss » · w = « w » de wapiti. On appuie sur la première syllabe.",
@@ -58,7 +58,7 @@ window.I18N.fr = {
     laso: "bleu, vert", lawa: "tête, chef, diriger", len: "vêtement, tissu", lete: "froid", li: "(sépare le sujet de ce qu'il fait)",
     lili: "petit, un peu", linja: "fil, corde, cheveu", lipu: "feuille, livre, papier", loje: "rouge", lon: "à, dans, sur, être là, vrai",
     luka: "main, bras, 5", lukin: "regarder, voir, œil", lupa: "trou, porte, fenêtre", ma: "terre, pays, sol", mama: "parent, maman, papa",
-    mani: "argent, sous", meli: "femme, fille", mi: "je, moi, nous", mije: "homme, garçon", moku: "manger, boire, nourriture",
+    mani: "argent, richesse, bétail", meli: "femme, fille", mi: "je, moi, nous", mije: "homme, garçon", moku: "manger, boire, nourriture",
     moli: "mort, tuer", monsi: "derrière, dos", mu: "(cri d'animal : miaou, ouaf, meuh)", mun: "lune, étoile", musi: "jouer, jeu, amusant",
     mute: "beaucoup, très, 20", nanpa: "nombre, numéro", nasa: "bizarre, fou, rigolo", nasin: "chemin, route, façon", nena: "bosse, colline, montagne, nez",
     ni: "ce, ceci, ça", nimi: "mot, nom", noka: "jambe, pied", o: "(pour appeler ou donner un ordre)", olin: "aimer (quelqu'un)",
@@ -70,12 +70,12 @@ window.I18N.fr = {
     sinpin: "devant, visage, mur", sitelen: "dessin, écrire, image", sona: "savoir, connaître", soweli: "animal (à poils)", suli: "grand, gros, important",
     suno: "soleil, lumière", supa: "table, lit, chaise", suwi: "sucré, mignon, bonbon", tan: "de (venir de), parce que", taso: "mais, seulement",
     tawa: "aller, vers, pour, bouger", telo: "eau, liquide", tenpo: "temps, moment", toki: "parler, langue, bonjour !", tomo: "maison, pièce",
-    tu: "deux", uta: "bouche", utala: "se battre, combat", walo: "blanc, clair",
+    tu: "deux", uta: "bouche", utala: "se battre, combat, défi", walo: "blanc, clair",
     wan: "un, unique", waso: "oiseau", wawa: "fort, puissant, énergie", weka: "parti, loin, enlever", wile: "vouloir, avoir besoin",
     kijetesantakalu: "raton laveur", kin: "aussi, vraiment", kipisi: "couper, morceau", ku: "le dictionnaire officiel", leko: "bloc, carré, escalier",
     meso: "moyen, ni grand ni petit", misikeke: "médicament", monsuta: "monstre, peur", n: "hmm… (je réfléchis)", namako: "épice, en plus, décoration",
     soko: "champignon", epiku: "épique, génial", jasima: "miroir, reflet, contraire", kokosila: "parler une autre langue au milieu du toki pona",
-    lanpan: "prendre, attraper, voler", oko: "œil"
+    lanpan: "prendre, attraper, voler", oko: "œil (beaucoup disent simplement lukin)"
   },
   lessons: [
     { t: "Dire bonjour", tips: [
@@ -111,14 +111,14 @@ window.I18N.fr = {
     { t: "Le corps", tips: [
       { h: "De la tête aux pieds", p: "Encore des recettes : les cheveux sont les fils de la tête.", ex: [["linja lawa", "les cheveux"], ["sijelo mi li pona.", "Je suis en bonne santé."], ["luka", "la main… et aussi le nombre 5 (cinq doigts !)"]] } ] },
     { t: "Donner des ordres", tips: [
-      { h: "o !", p: "Pour demander quelque chose à quelqu'un, on commence par <b>o</b>. Pour appeler quelqu'un, on met o après son nom.", ex: [["o kama!", "Viens !"], ["o lape pona!", "Dors bien !"], ["jan Kije o!", "Hé, Kije !"], ["pakala!", "Zut !"]] } ] },
+      { h: "o !", p: "Pour demander quelque chose à quelqu'un, on commence par <b>o</b>. Pour appeler quelqu'un, on met o après son nom.", ex: [["o kama!", "Viens !"], ["o lape pona!", "Dors bien !"], ["jan pona o!", "Hé, mon ami !"], ["pakala!", "Zut !"]] } ] },
     { t: "pi, le mot-colle", tips: [
       { h: "pi regroupe", p: "D'habitude chaque mot décrit le premier. <b>pi</b> colle ensemble les mots qui le suivent, comme « de » en français.", ex: [["tomo jan lili", "petite maison de quelqu'un"], ["tomo pi jan lili", "la maison de l'enfant (jan lili reste collé)"]] },
       { h: "en = et", p: "<b>en</b> relie deux sujets.", ex: [["mi en sina li musi.", "Toi et moi, on joue."]] } ] },
     { t: "Compter", tips: [
       { h: "On additionne", p: "wan = 1, tu = 2, luka = 5, mute = 20, ale = 100. On met les nombres bout à bout et on additionne. Le nombre vient après la chose.", ex: [["tu wan", "3 (2 + 1)"], ["luka tu tu", "9 (5 + 2 + 2)"], ["soweli tu", "deux animaux"], ["nanpa wan", "numéro un, le premier"]] } ] },
     { t: "Le temps et la", tips: [
-      { h: "la plante le décor", p: "Ce qu'on met avant <b>la</b> est le décor de la phrase : quand, ou à quelle condition.", ex: [["tenpo ni la mi moku.", "Maintenant, je mange."], ["tenpo pini la…", "avant, dans le passé…"], ["tenpo kama la…", "plus tard, dans le futur…"], ["tenpo suno", "le jour"], ["tenpo pimeja", "la nuit"]] } ] },
+      { h: "la plante le décor", p: "Ce qu'on met avant <b>la</b> est le décor de la phrase : quand, ou à quelle condition.", ex: [["tenpo ni la mi moku.", "Maintenant, je mange."], ["tenpo pini la…", "avant, dans le passé…"], ["tenpo kama la…", "plus tard, dans le futur…"], ["tenpo suno", "le jour"], ["tenpo pimeja", "la nuit"], ["sina wile la o kama.", "Si tu veux, viens."], ["mi la ni li pona.", "Pour moi, c'est bien."]] } ] },
     { t: "Miam ou beurk ?", tips: [
       { h: "Donner son avis", p: "Avec <b>pona tawa mi</b> (bon pour moi), tu dis ce que tu aimes.", ex: [["ni li pona tawa mi.", "J'aime ça."], ["kalama musi", "la musique (bruit amusant)"], ["ni li jaki a!", "Beurk !"]] } ] },
     { t: "Les mots rares", tips: [

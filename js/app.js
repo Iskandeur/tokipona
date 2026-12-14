@@ -128,9 +128,7 @@
   // Voix : les mots enregistrés par jan Lakuse (audio/<mot>.mp3, CC BY 4.0), joués l'un après l'autre.
   // S'il en manque un (hors ligne, mot sans enregistrement), repli sur la voix de synthèse du navigateur.
   const wbufs = {}; let sayId = 0, saySrc = null;
-  const NOREC = new Set(["ku", "kokosila"]); // pas d'enregistrement : voix de synthèse
   function wordBuf(w) {
-    if (NOREC.has(w)) return Promise.reject(new Error("absent"));
     if (!wbufs[w]) wbufs[w] = fetch(`audio/${w}.mp3`).then((r) => { if (!r.ok) throw new Error("absent"); return r.arrayBuffer(); }).then((a) => new Promise((ok, ko) => actx.decodeAudioData(a, ok, ko)));
     wbufs[w].catch(() => { delete wbufs[w]; });
     return wbufs[w];

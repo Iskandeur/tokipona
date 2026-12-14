@@ -33,7 +33,7 @@ window.I18N.en = {
     diplomaProgress: "{n} words learned out of {total}. Beat all the monsters to win your diploma!", print: "Print",
     acctCreate: "Create my account", acctHave: "I already have an account", acctSkip: "Play without an account", codeTitle: "Your secret code", codeHelp: "Write down these three words in order, or draw them! With your first name, they bring your progress back on any device.", codeOk: "Got it!", loginTitle: "Find my account", loginHelp: "Type your first name, then tap your three secret words in order.", loginGo: "Enter", loginBad: "Wrong name or code. Try again!", loginSlow: "Too many tries. Wait fifteen minutes.", loginErr: "The server is not answering. Try again later.", myCode: "See my secret code", logout: "Switch player", noAcct: "You are playing without an account: your progress stays on this device only.", privacy: "With an account, your first name and your progress are kept on the site's server. Nothing else.", linkReady: "Here is your secret link, copy it:", shareBtn: "Send",
     install: "Install the app", installTitle: "The app on your phone", installHow: "On iPhone or iPad: tap the Share button, then “Add to Home Screen”. On Android: open the browser's ⋮ menu, then “Install app” or “Add to Home screen”.", offline: "Once installed, the app works even without the Internet.", worldLocked: "Beat the monster before to get in here",
-    footer: "toki pona was invented by Sonja Lang in 2001. Sitelen pona font: nasin-nanpa, by jan Itan (MIT license). Site made with ❤️ for curious kids. Word recordings: jan Lakuse (CC BY 4.0).",
+    footer: "toki pona was invented by Sonja Lang in 2001. Sitelen pona font: nasin-nanpa, by jan Itan (MIT license). Site made with ❤️ for curious kids. Word recordings: jan Lakuse (CC BY 4.0; ku, kokosila: lipu Linku, CC BY-SA 4.0).",
     sheetTitle: "toki pona: the cheat sheet", sheetSub: "All the words and all the rules on two pages",
     sheetWords: "The words", sheetRules: "The rules", sheetNumbers: "The numbers", sheetPhrases: "Useful phrases", sheetSound: "Pronunciation",
     sheetSoundText: "Each letter always sounds the same. j = \"y\" in yes · a = \"ah\" · e = \"eh\" · i = \"ee\" · o = \"oh\" · u = \"oo\". Say the first syllable a bit louder.",
@@ -58,7 +58,7 @@ window.I18N.en = {
     laso: "blue, green", lawa: "head, leader, to lead", len: "clothes, cloth", lete: "cold", li: "(separates the subject from what it does)",
     lili: "small, a little", linja: "string, rope, hair", lipu: "sheet, book, paper", loje: "red", lon: "at, in, on, to be there, true",
     luka: "hand, arm, 5", lukin: "to look, to see, eye", lupa: "hole, door, window", ma: "land, country, ground", mama: "parent, mom, dad",
-    mani: "money", meli: "woman, girl", mi: "I, me, we", mije: "man, boy", moku: "to eat, to drink, food",
+    mani: "money, riches, cattle", meli: "woman, girl", mi: "I, me, we", mije: "man, boy", moku: "to eat, to drink, food",
     moli: "dead, to kill", monsi: "behind, back", mu: "(animal noise: meow, woof, moo)", mun: "moon, star", musi: "to play, game, fun",
     mute: "many, a lot, very, 20", nanpa: "number", nasa: "weird, crazy, silly", nasin: "path, road, way", nena: "bump, hill, mountain, nose",
     ni: "this, that", nimi: "word, name", noka: "leg, foot", o: "(to call someone or give an order)", olin: "to love (someone)",
@@ -70,12 +70,12 @@ window.I18N.en = {
     sinpin: "front, face, wall", sitelen: "drawing, to write, picture", sona: "to know", soweli: "animal (with fur)", suli: "big, tall, important",
     suno: "sun, light", supa: "table, bed, chair", suwi: "sweet, cute, candy", tan: "from, because", taso: "but, only",
     tawa: "to go, to, for, to move", telo: "water, liquid", tenpo: "time, moment", toki: "to talk, language, hello!", tomo: "house, room",
-    tu: "two", uta: "mouth", utala: "to fight, battle", walo: "white, light-colored",
+    tu: "two", uta: "mouth", utala: "to fight, battle, challenge", walo: "white, light-colored",
     wan: "one, only one", waso: "bird", wawa: "strong, powerful, energy", weka: "gone, far away, to remove", wile: "to want, to need",
     kijetesantakalu: "raccoon", kin: "too, also, really", kipisi: "to cut, piece", ku: "the official dictionary", leko: "block, square, stairs",
     meso: "medium, not big not small", misikeke: "medicine", monsuta: "monster, fear", n: "hmm… (I'm thinking)", namako: "spice, extra, decoration",
     soko: "mushroom", epiku: "epic, awesome", jasima: "mirror, reflection, opposite", kokosila: "to speak another language in the middle of toki pona",
-    lanpan: "to take, to grab, to steal", oko: "eye"
+    lanpan: "to take, to grab, to steal", oko: "eye (many people just say lukin)"
   },
   lessons: [
     { t: "Saying hello", tips: [
@@ -111,14 +111,14 @@ window.I18N.en = {
     { t: "The body", tips: [
       { h: "From head to toe", p: "More recipes: hair is the strings of the head.", ex: [["linja lawa", "hair"], ["sijelo mi li pona.", "I am healthy."], ["luka", "hand… and also the number 5 (five fingers!)"]] } ] },
     { t: "Giving orders", tips: [
-      { h: "o!", p: "To ask someone to do something, start with <b>o</b>. To call someone, put o after their name.", ex: [["o kama!", "Come!"], ["o lape pona!", "Sleep well!"], ["jan Kije o!", "Hey, Kije!"], ["pakala!", "Oops!"]] } ] },
+      { h: "o!", p: "To ask someone to do something, start with <b>o</b>. To call someone, put o after their name.", ex: [["o kama!", "Come!"], ["o lape pona!", "Sleep well!"], ["jan pona o!", "Hey, friend!"], ["pakala!", "Oops!"]] } ] },
     { t: "pi, the glue word", tips: [
       { h: "pi groups words", p: "Usually each word describes the first one. <b>pi</b> glues together the words that come after it, a bit like \"of\" in English.", ex: [["tomo jan lili", "somebody's little house"], ["tomo pi jan lili", "the child's house (jan lili stays glued together)"]] },
       { h: "en = and", p: "<b>en</b> joins two subjects.", ex: [["mi en sina li musi.", "You and I are playing."]] } ] },
     { t: "Counting", tips: [
       { h: "You add them up", p: "wan = 1, tu = 2, luka = 5, mute = 20, ale = 100. Put the numbers in a row and add them up. The number comes after the thing.", ex: [["tu wan", "3 (2 + 1)"], ["luka tu tu", "9 (5 + 2 + 2)"], ["soweli tu", "two animals"], ["nanpa wan", "number one, the first"]] } ] },
     { t: "Time and la", tips: [
-      { h: "la sets the scene", p: "What you put before <b>la</b> is the scene of the sentence: when, or on what condition.", ex: [["tenpo ni la mi moku.", "Right now, I am eating."], ["tenpo pini la…", "before, in the past…"], ["tenpo kama la…", "later, in the future…"], ["tenpo suno", "the day"], ["tenpo pimeja", "the night"]] } ] },
+      { h: "la sets the scene", p: "What you put before <b>la</b> is the scene of the sentence: when, or on what condition.", ex: [["tenpo ni la mi moku.", "Right now, I am eating."], ["tenpo pini la…", "before, in the past…"], ["tenpo kama la…", "later, in the future…"], ["tenpo suno", "the day"], ["tenpo pimeja", "the night"], ["sina wile la o kama.", "If you want, come."], ["mi la ni li pona.", "For me, this is good."]] } ] },
     { t: "Yum or yuck?", tips: [
       { h: "Saying what you think", p: "With <b>pona tawa mi</b> (good to me), you say what you like.", ex: [["ni li pona tawa mi.", "I like this."], ["kalama musi", "music (fun noise)"], ["ni li jaki a!", "Yuck!"]] } ] },
     { t: "Rare words", tips: [
