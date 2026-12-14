@@ -22,6 +22,8 @@ window.TP = {
     monsuta:"👹", n:"🤔", namako:"🌶️", soko:"🍄", epiku:"😎", jasima:"🔁",
     kokosila:"🐊", lanpan:"✊", oko:"👁️"
   },
+  // Les mots arrivés avec le deuxième livre (ku, 2021) : marqués 📗 sur leur carte.
+  ku: ["kijetesantakalu","kin","kipisi","ku","leko","meso","misikeke","monsuta","n","namako","soko","epiku","jasima","kokosila","lanpan","oko"],
   worlds: [
     { id:"open",   emoji:"🌼", color:"#43b96f", boss:{ emoji:"👾", hp:8 },  lessons:[0,1,2,3] },
     { id:"jan",    emoji:"🏜️", color:"#f08a2b", boss:{ emoji:"🧌", hp:9 },  lessons:[4,5,6,7] },

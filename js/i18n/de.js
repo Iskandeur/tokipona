@@ -3,6 +3,7 @@ window.I18N.de = {
   code: "de", name: "Deutsch",
   ui: {
     appTitle: "toki lili · lerne Toki Pona im Spiel",
+    kuWord: "neueres Wort, aus dem Buch ku",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "Ich bin Kije, der Waschbär. Toki Pona ist eine Sprache mit nur 135 Wörtern. Willst du sie mit mir lernen?",
     welcomeBack: "Schön, dass du wieder da bist! Geht das Abenteuer weiter?",
@@ -122,7 +123,7 @@ window.I18N.de = {
     { t: "Lecker oder igitt?", tips: [
       { h: "Deine Meinung sagen", p: "Mit <b>pona tawa mi</b> (gut für mich) sagst du, was du magst.", ex: [["ni li pona tawa mi.", "Das mag ich."], ["kalama musi", "die Musik (lustiges Geräusch)"], ["ni li jaki a!", "Igitt!"]] } ] },
     { t: "Die seltenen Wörter", tips: [
-      { h: "Die Bonuswörter", p: "Diese Wörter stehen nicht im ersten Toki-Pona-Buch, aber viele Leute benutzen sie. Jetzt gehörst du zum Club der Profis.", ex: [["mi pali e tomo kepeken leko.", "Ich baue ein Haus mit Blöcken."]] } ] },
+      { h: "Die Bonuswörter", p: "2014 hat Sonja Lang das erste Toki-Pona-Buch geschrieben, es heißt <b>pu</b>. Danach haben die Leute, die die Sprache sprechen, weiter Wörter erfunden, wie in jeder lebendigen Sprache. 2021 hat sie gefragt, welche neuen Wörter sie wirklich benutzen, und die beliebtesten in ein zweites Buch geschrieben, <b>ku</b>. Auf dieser Seite haben diese neueren Wörter ein 📗. Manche benutzen sie jeden Tag, andere nie, und beides ist in Ordnung. Viele sagen zum Beispiel <b>lukin</b> für das Auge und benutzen <b>oko</b> nie.", ex: [["mi pali e tomo kepeken leko.", "Ich baue ein Haus mit Blöcken."]] } ] },
     { t: "Die Wörter der Profis", tips: [
       { h: "pu und ku", p: "<b>pu</b> ist das offizielle Buch von Sonja Lang, die die Sprache erfunden hat. <b>ku</b> ist ihr Wörterbuch. Nach dieser Lektion kennst du alle Wörter!", ex: [["sina toki pona la sina epiku.", "Wenn du Toki Pona sprichst, bist du großartig."]] } ] }
   ],

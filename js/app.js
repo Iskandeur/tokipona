@@ -175,7 +175,7 @@
   function wordCard(w, big) {
     return `<div class="wcard ${big ? "big" : ""}">
       <div class="wglyph">${sp(w)}</div><div class="wemoji">${TP.emoji[w]}</div>
-      <div class="wword">${w} ${sndBtn(w)}</div><div class="wgloss">${esc(gloss(w))}</div></div>`;
+      <div class="wword">${w} ${sndBtn(w)}</div><div class="wgloss">${esc(gloss(w))}</div>${(TP.ku || []).includes(w) ? `<div class="wku">📗 ${esc(t("kuWord"))}</div>` : ""}</div>`;
   }
   function confetti(emojis) {
     const box = document.createElement("div"); box.className = "confetti";

@@ -3,6 +3,7 @@ window.I18N.es = {
   code: "es", name: "Español",
   ui: {
     appTitle: "toki lili · aprende toki pona jugando",
+    kuWord: "palabra más nueva, del libro ku",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "Soy Kije, el mapache. El toki pona es un idioma con solo 135 palabras. ¿Quieres aprenderlo conmigo?",
     welcomeBack: "¡Qué alegría verte otra vez! ¿Seguimos la aventura?",
@@ -122,7 +123,7 @@ window.I18N.es = {
     { t: "¿Ñam o puaj?", tips: [
       { h: "Dar tu opinión", p: "Con <b>pona tawa mi</b> (bueno para mí), dices lo que te gusta.", ex: [["ni li pona tawa mi.", "Esto me gusta."], ["kalama musi", "la música (ruido divertido)"], ["ni li jaki a!", "¡Puaj!"]] } ] },
     { t: "Las palabras raras", tips: [
-      { h: "Las palabras extra", p: "Estas palabras no están en el primer libro del toki pona, pero mucha gente las usa. Entras en el club de los expertos.", ex: [["mi pali e tomo kepeken leko.", "Construyo una casa con bloques."]] } ] },
+      { h: "Las palabras extra", p: "En 2014, Sonja Lang escribió el primer libro del toki pona, que se llama <b>pu</b>. Después, la gente que habla el idioma siguió inventando palabras, como en todos los idiomas vivos. En 2021, ella les preguntó qué palabras nuevas usan de verdad y puso las favoritas en un segundo libro, <b>ku</b>. En este sitio, esas palabras más nuevas llevan un 📗. Algunas personas las usan todos los días y otras nunca, y las dos cosas están bien. Por ejemplo, mucha gente dice <b>lukin</b> para el ojo y nunca usa <b>oko</b>.", ex: [["mi pali e tomo kepeken leko.", "Construyo una casa con bloques."]] } ] },
     { t: "Las palabras de los expertos", tips: [
       { h: "pu y ku", p: "<b>pu</b> es el libro oficial de Sonja Lang, que inventó el idioma. <b>ku</b> es su diccionario. Después de esta lección, ¡ya conoces todas las palabras!", ex: [["sina toki pona la sina epiku.", "Si hablas toki pona, eres genial."]] } ] }
   ],

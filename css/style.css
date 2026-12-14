@@ -207,3 +207,5 @@ label { display: block; margin: 14px 0; } label.row { display: flex; align-items
 @media (min-width: 560px) { .opts { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media print { .tabs, .noprint, .confetti { display: none !important; } body { background: #fff; } #app { padding: 0; } }
+
+.wku{margin-top:.5rem;font-size:.85rem;opacity:.75}

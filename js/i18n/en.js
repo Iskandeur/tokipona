@@ -3,6 +3,7 @@ window.I18N.en = {
   code: "en", name: "English",
   ui: {
     appTitle: "toki lili · learn toki pona by playing",
+    kuWord: "newer word, from the book ku",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "I'm Kije the raccoon. toki pona is a language with only 135 words. Want to learn it with me?",
     welcomeBack: "Good to see you again! Shall we go on with the adventure?",
@@ -122,7 +123,7 @@ window.I18N.en = {
     { t: "Yum or yuck?", tips: [
       { h: "Saying what you think", p: "With <b>pona tawa mi</b> (good to me), you say what you like.", ex: [["ni li pona tawa mi.", "I like this."], ["kalama musi", "music (fun noise)"], ["ni li jaki a!", "Yuck!"]] } ] },
     { t: "Rare words", tips: [
-      { h: "Bonus words", p: "These words are not in the first toki pona book, but lots of people use them. You are joining the experts' club.", ex: [["mi pali e tomo kepeken leko.", "I am building a house with blocks."]] } ] },
+      { h: "Bonus words", p: "In 2014, Sonja Lang wrote the first toki pona book, called <b>pu</b>. After that, the people who speak the language kept inventing words, like in every living language. In 2021, she asked them which new words they really use, and put the favorites in a second book, <b>ku</b>. On this site, those newer words have a 📗. Some people use them every day, others never do, and both are fine. For example, many people say <b>lukin</b> for the eye and never use <b>oko</b>.", ex: [["mi pali e tomo kepeken leko.", "I am building a house with blocks."]] } ] },
     { t: "Expert words", tips: [
       { h: "pu and ku", p: "<b>pu</b> is the official book by Sonja Lang, who invented the language. <b>ku</b> is her dictionary. After this lesson, you know all the words!", ex: [["sina toki pona la sina epiku.", "If you speak toki pona, you are awesome."]] } ] }
   ],

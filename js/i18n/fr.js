@@ -3,6 +3,7 @@ window.I18N.fr = {
   code: "fr", name: "Français",
   ui: {
     appTitle: "toki lili · apprends le toki pona en jouant",
+    kuWord: "mot plus récent, du livre ku",
     hello: "toki !", helloName: "toki, jan {name} !",
     pitch: "Je suis Kije le raton laveur. Le toki pona, c'est une langue avec seulement 135 mots. Tu veux l'apprendre avec moi ?",
     welcomeBack: "Content de te revoir ! On continue l'aventure ?",
@@ -122,7 +123,7 @@ window.I18N.fr = {
     { t: "Miam ou beurk ?", tips: [
       { h: "Donner son avis", p: "Avec <b>pona tawa mi</b> (bon pour moi), tu dis ce que tu aimes.", ex: [["ni li pona tawa mi.", "J'aime ça."], ["kalama musi", "la musique (bruit amusant)"], ["ni li jaki a!", "Beurk !"]] } ] },
     { t: "Les mots rares", tips: [
-      { h: "Les mots bonus", p: "Ces mots ne sont pas dans le premier livre du toki pona, mais beaucoup de gens les utilisent. Tu entres dans le club des experts.", ex: [["mi pali e tomo kepeken leko.", "Je construis une maison avec des blocs."]] } ] },
+      { h: "Les mots bonus", p: "En 2014, Sonja Lang a écrit le premier livre du toki pona, qu'on appelle <b>pu</b>. Ensuite, les gens qui parlent la langue ont continué à inventer des mots, comme dans toutes les langues vivantes. En 2021, elle leur a demandé quels mots nouveaux ils utilisent vraiment, et elle a mis les préférés dans un deuxième livre, <b>ku</b>. Sur ce site, ces mots plus récents portent un 📗. Certains les utilisent tous les jours, d'autres jamais, et les deux sont très bien. Par exemple, beaucoup de gens disent <b>lukin</b> pour l'œil et n'utilisent jamais <b>oko</b>.", ex: [["mi pali e tomo kepeken leko.", "Je construis une maison avec des blocs."]] } ] },
     { t: "Les mots des experts", tips: [
       { h: "pu et ku", p: "<b>pu</b> est le livre officiel de Sonja Lang, qui a inventé la langue. <b>ku</b> est son dictionnaire. Après cette leçon, tu connais tous les mots !", ex: [["sina toki pona la sina epiku.", "Si tu parles toki pona, tu es génial."]] } ] }
   ],
