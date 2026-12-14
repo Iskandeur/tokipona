@@ -4,6 +4,7 @@ window.I18N.en = {
   ui: {
     appTitle: "toki lili · learn toki pona by playing",
     kuWord: "newer word, from the book ku",
+    kijeTag: "the longest word of the whole language!",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "I'm Kije the raccoon. toki pona is a language with only 135 words. Want to learn it with me?",
     welcomeBack: "Good to see you again! Shall we go on with the adventure?",
@@ -104,7 +105,8 @@ window.I18N.en = {
     { t: "Colors", tips: [
       { h: "Five colors are enough", p: "<b>laso</b> means blue AND green. For other colors, you mix, just like with paint! To be exact, add a word: <b>laso kasi</b> is the laso of plants (green), <b>laso sewi</b> the laso of the sky (blue).", ex: [["loje jelo", "orange (red yellow)"], ["laso loje", "purple (blue red)"], ["kasi li laso.", "The plant is green."], ["sewi li laso.", "The sky is blue."]] } ] },
     { t: "Beasts and monsters", tips: [
-      { h: "Animals", p: "There are five families: <b>soweli</b> (with fur), <b>waso</b> (birds), <b>kala</b> (in the water), <b>akesi</b> (reptiles), <b>pipi</b> (bugs). And the longest word in the language, a joke that became famous: <b>kijetesantakalu</b>, the raccoon. That's me!", ex: [["akesi suli", "a dinosaur, a dragon"], ["mi alasa e monsuta.", "I am hunting the monster."]] } ] },
+      { h: "Animals", p: "There are five families: <b>soweli</b> (with fur), <b>waso</b> (birds), <b>kala</b> (in the water), <b>akesi</b> (reptiles), <b>pipi</b> (bugs). And the longest word in the language, a joke that became famous: <b>kijetesantakalu</b>, the raccoon. That's me!", ex: [["akesi suli", "a dinosaur, a dragon"], ["mi alasa e monsuta.", "I am hunting the monster."]] },
+      { story: true, h: "kijetesantakalu, the joke word", p: "On April 1st, 2009, Sonja Lang played an April Fools' joke: she announced a new word, way too long for such a tiny language. <b>kijetesantakalu</b>! It means the raccoon and its cousins, the coati and the kinkajou. Everybody laughed… and then everybody kept using it. Twelve years later, it got into the book ku for real. Clap it out, it has seven beats: <b>ki · je · te · san · ta · ka · lu</b>. And now you know where my name comes from: Kije!", ex: [["kijetesantakalu li musi.", "The raccoon is playing."], ["mi olin e kijetesantakalu.", "I love raccoons."]] } ] },
     { t: "Here and there", tips: [
       { h: "Where? Where to? Where from?", p: "<b>lon</b> = at, in (where you are). <b>tawa</b> = to (where you are going). <b>tan</b> = from (where you come from). Put them right before the place, with no li or e. <b>kama</b> (to come) works the same way: mi kama tan tomo, never with e.", ex: [["mi lon tomo.", "I am at home."], ["mi tawa tomo sina.", "I am going to your house."], ["mi tawa!", "Goodbye! (I'm leaving)"]] } ] },
     { t: "On, under, inside", tips: [

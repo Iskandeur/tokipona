@@ -4,6 +4,7 @@ window.I18N.fr = {
   ui: {
     appTitle: "toki lili · apprends le toki pona en jouant",
     kuWord: "mot plus récent, du livre ku",
+    kijeTag: "le mot le plus long de toute la langue !",
     hello: "toki !", helloName: "toki, jan {name} !",
     pitch: "Je suis Kije le raton laveur. Le toki pona, c'est une langue avec seulement 135 mots. Tu veux l'apprendre avec moi ?",
     welcomeBack: "Content de te revoir ! On continue l'aventure ?",
@@ -104,7 +105,8 @@ window.I18N.fr = {
     { t: "Les couleurs", tips: [
       { h: "Cinq couleurs suffisent", p: "<b>laso</b> veut dire bleu ET vert. Pour les autres couleurs, on mélange, comme en peinture ! Pour préciser, on ajoute un mot : <b>laso kasi</b>, c'est le laso des plantes (vert), <b>laso sewi</b>, celui du ciel (bleu).", ex: [["loje jelo", "orange (rouge jaune)"], ["laso loje", "violet (bleu rouge)"], ["kasi li laso.", "La plante est verte."], ["sewi li laso.", "Le ciel est bleu."]] } ] },
     { t: "Bêtes et monstres", tips: [
-      { h: "Les animaux", p: "Il y a cinq familles : <b>soweli</b> (à poils), <b>waso</b> (oiseaux), <b>kala</b> (dans l'eau), <b>akesi</b> (reptiles), <b>pipi</b> (insectes). Et le mot le plus long de la langue, une blague devenue célèbre : <b>kijetesantakalu</b>, le raton laveur. C'est moi !", ex: [["akesi suli", "un dinosaure, un dragon"], ["mi alasa e monsuta.", "Je chasse le monstre."]] } ] },
+      { h: "Les animaux", p: "Il y a cinq familles : <b>soweli</b> (à poils), <b>waso</b> (oiseaux), <b>kala</b> (dans l'eau), <b>akesi</b> (reptiles), <b>pipi</b> (insectes). Et le mot le plus long de la langue, une blague devenue célèbre : <b>kijetesantakalu</b>, le raton laveur. C'est moi !", ex: [["akesi suli", "un dinosaure, un dragon"], ["mi alasa e monsuta.", "Je chasse le monstre."]] },
+      { story: true, h: "kijetesantakalu, le mot blague", p: "Le 1er avril 2009, Sonja Lang a fait un poisson d'avril : elle a annoncé un nouveau mot, beaucoup trop long pour une si petite langue. <b>kijetesantakalu</b> ! Il désigne le raton laveur et ses cousins, le coati et le kinkajou. Tout le monde a ri… et tout le monde a continué à l'utiliser. Douze ans plus tard, il est entré pour de vrai dans le livre ku. Tape-le dans tes mains, il a sept temps : <b>ki · je · te · san · ta · ka · lu</b>. Et maintenant tu sais d'où vient mon nom : Kije !", ex: [["kijetesantakalu li musi.", "Le raton laveur joue."], ["mi olin e kijetesantakalu.", "J'adore les ratons laveurs."]] } ] },
     { t: "Ici et là-bas", tips: [
       { h: "Où ? Vers où ? D'où ?", p: "<b>lon</b> = à, dans (où on est). <b>tawa</b> = vers (où on va). <b>tan</b> = de (d'où on vient). On les met juste avant le lieu, sans li ni e. <b>kama</b> (venir) marche pareil : mi kama tan tomo, jamais avec e.", ex: [["mi lon tomo.", "Je suis à la maison."], ["mi tawa tomo sina.", "Je vais chez toi."], ["mi tawa!", "Au revoir ! (je m'en vais)"]] } ] },
     { t: "Dessus, dessous, dedans", tips: [

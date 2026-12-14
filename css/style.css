@@ -209,3 +209,7 @@ label { display: block; margin: 14px 0; } label.row { display: flex; align-items
 @media print { .tabs, .noprint, .confetti { display: none !important; } body { background: #fff; } #app { padding: 0; } }
 
 .wku{margin-top:.5rem;font-size:.85rem;opacity:.75}
+.wcard.kije { border-color: #f2b705; background: linear-gradient(160deg, #fff8dc, #ffe9a8); box-shadow: 0 0 0 4px rgba(242, 183, 5, .25); }
+.wcard.kije .wemoji { display: inline-block; animation: hop 1s infinite; }
+.wsyl { margin-top: .5rem; font-size: 17px; font-weight: 800; white-space: nowrap; color: #8a5a00; }
+.wtag { margin-top: .25rem; font-size: .9rem; color: #8a5a00; }

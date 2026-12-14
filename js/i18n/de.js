@@ -4,6 +4,7 @@ window.I18N.de = {
   ui: {
     appTitle: "toki lili · lerne Toki Pona im Spiel",
     kuWord: "neueres Wort, aus dem Buch ku",
+    kijeTag: "das längste Wort der ganzen Sprache!",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "Ich bin Kije, der Waschbär. Toki Pona ist eine Sprache mit nur 135 Wörtern. Willst du sie mit mir lernen?",
     welcomeBack: "Schön, dass du wieder da bist! Geht das Abenteuer weiter?",
@@ -71,12 +72,12 @@ window.I18N.de = {
     sinpin: "vorne, Gesicht, Wand", sitelen: "Bild, malen, schreiben", sona: "wissen, kennen", soweli: "Tier (mit Fell)", suli: "groß, dick, wichtig",
     suno: "Sonne, Licht", supa: "Tisch, Bett, Stuhl", suwi: "süß, niedlich, Bonbon", tan: "von, aus, weil", taso: "aber, nur",
     tawa: "gehen, zu, für, sich bewegen", telo: "Wasser, Flüssigkeit", tenpo: "Zeit, Moment", toki: "sprechen, Sprache, hallo!", tomo: "Haus, Zimmer",
-    tu: "zwei", uta: "Mund", utala: "kämpfen, Kampf, Herausforderung", walo: "weiß, hell",
+    tu: "zwei", uta: "Mund", utala: "kämpfen, Kampf, Wettstreit", walo: "weiß, hell",
     wan: "eins, einzig", waso: "Vogel", wawa: "stark, mächtig, Energie", weka: "weg, fern, wegnehmen", wile: "wollen, brauchen",
     kijetesantakalu: "Waschbär", kin: "auch, wirklich", kipisi: "schneiden, Stück", ku: "das offizielle Wörterbuch", leko: "Block, Viereck, Treppe",
     meso: "mittel, nicht groß, nicht klein", misikeke: "Medizin", monsuta: "Monster, Angst", n: "hmm… (ich überlege)", namako: "Gewürz, Extra, Schmuck",
     soko: "Pilz", epiku: "episch, großartig", jasima: "Spiegel, Spiegelbild, Gegenteil", kokosila: "mitten im Toki Pona eine andere Sprache sprechen",
-    lanpan: "nehmen, fangen, klauen", oko: "Auge (viele sagen einfach lukin)"
+    lanpan: "nehmen, fangen, klauen", oko: "Auge (viele sagen lukin)"
   },
   lessons: [
     { t: "Hallo sagen", tips: [
@@ -104,7 +105,8 @@ window.I18N.de = {
     { t: "Die Farben", tips: [
       { h: "Fünf Farben reichen", p: "<b>laso</b> bedeutet blau UND grün. Die anderen Farben mischst du, wie beim Malen! Genauer wird es mit einem Wort dazu: <b>laso kasi</b> ist das laso der Pflanzen (grün), <b>laso sewi</b> das des Himmels (blau).", ex: [["loje jelo", "orange (rot gelb)"], ["laso loje", "lila (blau rot)"], ["kasi li laso.", "Die Pflanze ist grün."], ["sewi li laso.", "Der Himmel ist blau."]] } ] },
     { t: "Tiere und Monster", tips: [
-      { h: "Die Tiere", p: "Es gibt fünf Familien: <b>soweli</b> (mit Fell), <b>waso</b> (Vögel), <b>kala</b> (im Wasser), <b>akesi</b> (Reptilien), <b>pipi</b> (Insekten). Und das längste Wort der Sprache, ein Witz, der berühmt wurde: <b>kijetesantakalu</b>, der Waschbär. Das bin ich!", ex: [["akesi suli", "ein Dinosaurier, ein Drache"], ["mi alasa e monsuta.", "Ich jage das Monster."]] } ] },
+      { h: "Die Tiere", p: "Es gibt fünf Familien: <b>soweli</b> (mit Fell), <b>waso</b> (Vögel), <b>kala</b> (im Wasser), <b>akesi</b> (Reptilien), <b>pipi</b> (Insekten). Und das längste Wort der Sprache, ein Witz, der berühmt wurde: <b>kijetesantakalu</b>, der Waschbär. Das bin ich!", ex: [["akesi suli", "ein Dinosaurier, ein Drache"], ["mi alasa e monsuta.", "Ich jage das Monster."]] },
+      { story: true, h: "kijetesantakalu, das Scherzwort", p: "Am 1. April 2009 hat Sonja Lang einen Aprilscherz gemacht: Sie hat ein neues Wort angekündigt, viel zu lang für so eine kleine Sprache. <b>kijetesantakalu</b>! Es bedeutet Waschbär und seine Verwandten, den Nasenbären und den Wickelbären. Alle haben gelacht… und alle haben es weiter benutzt. Zwölf Jahre später kam es wirklich ins Buch ku. Klatsch mit, es hat sieben Schläge: <b>ki · je · te · san · ta · ka · lu</b>. Und jetzt weißt du, woher mein Name kommt: Kije!", ex: [["kijetesantakalu li musi.", "Der Waschbär spielt."], ["mi olin e kijetesantakalu.", "Ich liebe Waschbären."]] } ] },
     { t: "Hier und dort", tips: [
       { h: "Wo? Wohin? Woher?", p: "<b>lon</b> = in, an (wo man ist). <b>tawa</b> = zu, nach (wohin man geht). <b>tan</b> = von, aus (woher man kommt). Sie stehen direkt vor dem Ort, ohne li und ohne e. <b>kama</b> (kommen) geht genauso: mi kama tan tomo, nie mit e.", ex: [["mi lon tomo.", "Ich bin zu Hause."], ["mi tawa tomo sina.", "Ich gehe zu dir nach Hause."], ["mi tawa!", "Tschüss! (ich gehe)"]] } ] },
     { t: "Drauf, drunter, drin", tips: [

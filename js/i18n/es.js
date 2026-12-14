@@ -4,6 +4,7 @@ window.I18N.es = {
   ui: {
     appTitle: "toki lili · aprende toki pona jugando",
     kuWord: "palabra más nueva, del libro ku",
+    kijeTag: "¡la palabra más larga de todo el idioma!",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "Soy Kije, el mapache. El toki pona es un idioma con solo 135 palabras. ¿Quieres aprenderlo conmigo?",
     welcomeBack: "¡Qué alegría verte otra vez! ¿Seguimos la aventura?",
@@ -104,7 +105,8 @@ window.I18N.es = {
     { t: "Los colores", tips: [
       { h: "Con cinco colores basta", p: "<b>laso</b> quiere decir azul Y verde. Para los demás colores mezclamos, ¡como con las pinturas! Para precisar, añades una palabra: <b>laso kasi</b> es el laso de las plantas (verde) y <b>laso sewi</b> el del cielo (azul).", ex: [["loje jelo", "naranja (rojo amarillo)"], ["laso loje", "morado (azul rojo)"], ["kasi li laso.", "La planta es verde."], ["sewi li laso.", "El cielo es azul."]] } ] },
     { t: "Bichos y monstruos", tips: [
-      { h: "Los animales", p: "Hay cinco familias: <b>soweli</b> (con pelo), <b>waso</b> (pájaros), <b>kala</b> (en el agua), <b>akesi</b> (reptiles), <b>pipi</b> (insectos). Y la palabra más larga del idioma, una broma que se hizo famosa: <b>kijetesantakalu</b>, el mapache. ¡Ese soy yo!", ex: [["akesi suli", "un dinosaurio, un dragón"], ["mi alasa e monsuta.", "Cazo al monstruo."]] } ] },
+      { h: "Los animales", p: "Hay cinco familias: <b>soweli</b> (con pelo), <b>waso</b> (pájaros), <b>kala</b> (en el agua), <b>akesi</b> (reptiles), <b>pipi</b> (insectos). Y la palabra más larga del idioma, una broma que se hizo famosa: <b>kijetesantakalu</b>, el mapache. ¡Ese soy yo!", ex: [["akesi suli", "un dinosaurio, un dragón"], ["mi alasa e monsuta.", "Cazo al monstruo."]] },
+      { story: true, h: "kijetesantakalu, la palabra broma", p: "El 1 de abril de 2009, Sonja Lang gastó una broma: anunció una palabra nueva, larguísima para un idioma tan chiquito. ¡<b>kijetesantakalu</b>! Es el mapache y sus primos, el coatí y el kinkajú. Todo el mundo se rio… y todo el mundo siguió usándola. Doce años después, entró de verdad en el libro ku. Dila dando palmas, tiene siete golpes: <b>ki · je · te · san · ta · ka · lu</b>. Y ahora ya sabes de dónde viene mi nombre: ¡Kije!", ex: [["kijetesantakalu li musi.", "El mapache juega."], ["mi olin e kijetesantakalu.", "Me encantan los mapaches."]] } ] },
     { t: "Aquí y allá", tips: [
       { h: "¿Dónde? ¿Hacia dónde? ¿De dónde?", p: "<b>lon</b> = en (donde estás). <b>tawa</b> = a, hacia (adonde vas). <b>tan</b> = de (de donde vienes). Se ponen justo antes del lugar, sin li ni e. <b>kama</b> (venir) funciona igual: mi kama tan tomo, nunca con e.", ex: [["mi lon tomo.", "Estoy en casa."], ["mi tawa tomo sina.", "Voy a tu casa."], ["mi tawa!", "¡Adiós! (me voy)"]] } ] },
     { t: "Arriba, abajo, dentro", tips: [

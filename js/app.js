@@ -173,9 +173,10 @@
   const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
   const sndBtn = (tp) => canSpeak() ? `<button class="snd" data-say="${esc(tp)}" aria-label="${esc(t("listen"))}">🔊</button>` : "";
   function wordCard(w, big) {
-    return `<div class="wcard ${big ? "big" : ""}">
+    const kj = w === "kijetesantakalu";
+    return `<div class="wcard ${big ? "big" : ""} ${kj ? "kije" : ""}">
       <div class="wglyph">${sp(w)}</div><div class="wemoji">${TP.emoji[w]}</div>
-      <div class="wword">${w} ${sndBtn(w)}</div><div class="wgloss">${esc(gloss(w))}</div>${(TP.ku || []).includes(w) ? `<div class="wku">📗 ${esc(t("kuWord"))}</div>` : ""}</div>`;
+      <div class="wword">${w} ${sndBtn(w)}</div><div class="wgloss">${esc(gloss(w))}</div>${(TP.ku || []).includes(w) ? `<div class="wku">📗 ${esc(t("kuWord"))}</div>` : ""}${kj ? `<div class="wsyl">ki · je · te · san · ta · ka · lu</div><div class="wtag">🦝 ${esc(t("kijeTag"))}</div>` : ""}</div>`;
   }
   function confetti(emojis) {
     const box = document.createElement("div"); box.className = "confetti";
@@ -432,7 +433,7 @@
         <div>${right.map((w) => `<button class="m r" data-w="${w}"><span class="oe">${TP.emoji[w]}</span> ${esc(gloss(w))}</button>`).join("")}</div></div></main><div class="foot" id="foot"></div>`;
     }
     app.innerHTML = h; window.scrollTo(0, 0);
-    if (s.k === "tip" || s.k === "card") { $("#next").onclick = advance; if (s.k === "card") speak(s.word); }
+    if (s.k === "tip" || s.k === "card") { $("#next").onclick = advance; if (s.k === "card") { speak(s.word); if (s.word === "kijetesantakalu") { sfx.star(); confetti(["🦝", "⭐", "🦝", "✨"]); } } }
     if (s.k === "mcq") { app.querySelectorAll(".opt").forEach((b) => { b.onclick = () => answerMcq(s, b); }); if (s.say && !s.sent) speak(s.say); }
     if (s.k === "build") wireBuild(s);
     if (s.k === "match") wireMatch(s);
@@ -561,7 +562,7 @@
       ${lessonOf[w] !== undefined ? `<p class="hint">${esc(t("lesson"))} ${lessonOf[w] + 1} · ${esc(L.lessons[lessonOf[w]].t)}</p>` : ""}
       <ul class="exs">${exs.map(([a, b]) => `<li><span class="glyphline">${sp(a)}</span><b>${esc(a)}</b> ${sndBtn(a)}<br><em>${esc(b)}</em></li>`).join("")}</ul>
       <button class="btn ghost" id="cl">${esc(t("close"))}</button></div>`;
-    document.body.appendChild(d); speak(w);
+    document.body.appendChild(d); speak(w); if (w === "kijetesantakalu") confetti(["🦝", "⭐", "🦝", "✨"]);
     d.onclick = (e) => { if (e.target === d || e.target.id === "cl") d.remove(); };
   }
   const b64e = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

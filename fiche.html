@@ -76,6 +76,7 @@ footer { margin-top: 6px; color: #6b648c; font-size: 7.4pt; text-align: center; 
   TP.lessons.forEach(function (les, li) {
     if ([3, 8, 20, 21].indexOf(li) >= 0) return; // astuces sans règle : pas sur la fiche
     (L.lessons[li].tips || []).forEach(function (tip) {
+      if (tip.story) return; // une histoire, pas une règle : pas sur la fiche
       h += '<div class="rule" style="--c:' + colorOf(li) + '"><h3>' + esc(tip.h) + "</h3><p>" + tip.p + "</p>" +
         (tip.ex || []).slice(0, 3).map(function (e) { return '<div class="ex">' + sp(e[0]) + "<b>" + esc(e[0]) + "</b><i>" + esc(e[1]) + "</i></div>"; }).join("") + "</div>";
     });
