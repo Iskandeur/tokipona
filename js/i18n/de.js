@@ -16,6 +16,7 @@ window.I18N.de = {
     transKnown: "Diesen Satz kenne ich:",
     transUnknown: "unbekanntes Wort (ein Name?)",
     transSent: "In Sätzen:",
+    transWhyQ: "Warum macht dieser Übersetzer es nicht wie die anderen?", transWhy: "Ein automatischer Übersetzer, wie Google Übersetzer, tauscht deinen Satz gegen einen anderen Satz. In Toki Pona kann das so nicht klappen: Es gibt sehr wenige Wörter, und jedes Wort bedeutet ganz viele Dinge. <b>soweli</b> ist eine Katze, ein Hund oder eine Kuh! Um „Katze“ zu sagen, wählt jeder seinen eigenen Weg: <b>soweli</b>, <b>soweli lili</b> (kleines Tier) oder <b>soweli suwi</b> (süßes Tier). Es gibt nicht nur eine richtige Antwort. Deshalb gibt dieser Übersetzer sein Bestes: Er gibt dir die Teile, und du wählst. Zwei Leute können denselben Satz auf zwei Arten übersetzen und beide haben recht.", transBest: "Ich gebe mein Bestes: Ich gebe dir die Teile, und du wählst.",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "Ich bin Kije, der Waschbär. Toki Pona ist eine Sprache mit nur 135 Wörtern. Willst du sie mit mir lernen?",
     welcomeBack: "Schön, dass du wieder da bist! Geht das Abenteuer weiter?",

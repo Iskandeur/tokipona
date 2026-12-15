@@ -221,3 +221,7 @@ label { display: block; margin: 14px 0; } label.row { display: flex; align-items
 .trad input { width: 100%; box-sizing: border-box; }
 .trad .secretout { margin-top: 10px; }
 .tknown { text-align: center; margin: 10px 0 0; }
+.tbest { margin: 10px 0 6px; font-size: 14px; color: var(--soft); text-align: center; }
+.twhy { background: var(--bg); border: 3px solid var(--line); border-radius: 14px; padding: 8px 12px; }
+.twhy summary { cursor: pointer; font-weight: 800; font-size: 15px; }
+.twhy p { margin: 8px 0 2px; font-size: 15px; line-height: 1.45; }

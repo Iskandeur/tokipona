@@ -546,7 +546,9 @@
   function viewDict() {
     app.innerHTML = `<main class="page"><h1>📖 ${esc(t("dictTitle"))}</h1><div class="trad"><h2>🔁 ${esc(t("transTitle"))}</h2>
         <div class="tradtabs"><button class="on" data-m="a">${esc(t("transA"))}</button><button data-m="b">${esc(t("transB"))}</button></div>
-        <input id="tq" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("transPhA"))}"><div id="tout"></div></div>
+        <input id="tq" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("transPhA"))}"><div id="tout"></div>
+        <p class="tbest">🧩 ${esc(t("transBest"))}</p>
+        <details class="twhy"><summary>🤔 ${esc(t("transWhyQ"))}</summary><p>${t("transWhy")}</p></details></div>
       <input id="q" type="search" placeholder="${esc(t("searchPh"))}">
       <p class="hint">${esc(t("dictHint", { n: ALL.length }))}</p><div class="grid" id="grid"></div></main>` + nav("dict");
     const grid = $("#grid"), words = ALL.slice().sort();

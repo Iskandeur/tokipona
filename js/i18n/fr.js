@@ -16,6 +16,7 @@ window.I18N.fr = {
     transKnown: "Je connais cette phrase :",
     transUnknown: "mot inconnu (un nom ?)",
     transSent: "Dans des phrases :",
+    transWhyQ: "Pourquoi ce traducteur ne fait pas comme les autres ?", transWhy: "Un traducteur automatique, comme Google Traduction, remplace ta phrase par une autre phrase. En toki pona, ça ne peut pas marcher comme ça : il y a très peu de mots, et chaque mot veut dire plein de choses. <b>soweli</b>, c'est un chat, un chien ou une vache ! Pour dire « chat », chacun choisit sa façon : <b>soweli</b>, <b>soweli lili</b> (petit animal) ou <b>soweli suwi</b> (animal mignon). Il n'y a pas une seule bonne réponse. Alors ce traducteur fait de son mieux : il te donne les morceaux, et c'est toi qui choisis. Deux personnes peuvent traduire la même phrase de deux façons et avoir raison toutes les deux.", transBest: "Je fais de mon mieux : je te donne les morceaux, c'est toi qui choisis.",
     hello: "toki !", helloName: "toki, jan {name} !",
     pitch: "Je suis Kije le raton laveur. Le toki pona, c'est une langue avec seulement 135 mots. Tu veux l'apprendre avec moi ?",
     welcomeBack: "Content de te revoir ! On continue l'aventure ?",

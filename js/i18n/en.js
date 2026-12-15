@@ -16,6 +16,7 @@ window.I18N.en = {
     transKnown: "I know this sentence:",
     transUnknown: "unknown word (a name?)",
     transSent: "In sentences:",
+    transWhyQ: "Why doesn't this translator work like the others?", transWhy: "An automatic translator, like Google Translate, swaps your sentence for another sentence. In toki pona, it can't work that way: there are very few words, and each word means lots of things. <b>soweli</b> is a cat, a dog or a cow! To say \"cat\", everyone picks their own way: <b>soweli</b>, <b>soweli lili</b> (small animal) or <b>soweli suwi</b> (cute animal). There isn't one right answer. So this translator does its best: it gives you the pieces, and you choose. Two people can translate the same sentence in two ways and both be right.", transBest: "I do my best: I give you the pieces, and you choose.",
     hello: "toki!", helloName: "toki, jan {name}!",
     pitch: "I'm Kije the raccoon. toki pona is a language with only 135 words. Want to learn it with me?",
     welcomeBack: "Good to see you again! Shall we go on with the adventure?",
