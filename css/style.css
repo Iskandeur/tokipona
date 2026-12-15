@@ -213,3 +213,11 @@ label { display: block; margin: 14px 0; } label.row { display: flex; align-items
 .wcard.kije .wemoji { display: inline-block; animation: hop 1s infinite; }
 .wsyl { margin-top: .5rem; font-size: 17px; font-weight: 800; white-space: nowrap; color: #8a5a00; }
 .wtag { margin-top: .25rem; font-size: .9rem; color: #8a5a00; }
+.trad { background: var(--card); border: 3px solid var(--line); border-radius: 22px; padding: 12px 14px 14px; margin: 0 0 16px; }
+.trad h2 { margin: 0 0 8px; font-size: 20px; }
+.tradtabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.tradtabs button { flex: 1; font: inherit; font-size: 14px; font-weight: 800; color: var(--soft); background: var(--bg); border: 3px solid var(--line); border-radius: 14px; padding: 7px 4px; cursor: pointer; }
+.tradtabs button.on { color: #fff; background: var(--sky); border-color: var(--sky); }
+.trad input { width: 100%; box-sizing: border-box; }
+.trad .secretout { margin-top: 10px; }
+.tknown { text-align: center; margin: 10px 0 0; }

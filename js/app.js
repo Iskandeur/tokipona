@@ -544,7 +544,10 @@
     startRun({ review: true, steps });
   }
   function viewDict() {
-    app.innerHTML = `<main class="page"><h1>📖 ${esc(t("dictTitle"))}</h1><input id="q" type="search" placeholder="${esc(t("searchPh"))}">
+    app.innerHTML = `<main class="page"><h1>📖 ${esc(t("dictTitle"))}</h1><div class="trad"><h2>🔁 ${esc(t("transTitle"))}</h2>
+        <div class="tradtabs"><button class="on" data-m="a">${esc(t("transA"))}</button><button data-m="b">${esc(t("transB"))}</button></div>
+        <input id="tq" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("transPhA"))}"><div id="tout"></div></div>
+      <input id="q" type="search" placeholder="${esc(t("searchPh"))}">
       <p class="hint">${esc(t("dictHint", { n: ALL.length }))}</p><div class="grid" id="grid"></div></main>` + nav("dict");
     const grid = $("#grid"), words = ALL.slice().sort();
     const draw = (q) => {
@@ -553,6 +556,35 @@
     };
     draw(""); $("#q").oninput = (e) => draw(e.target.value);
     grid.onclick = (e) => { const b = e.target.closest(".dcard"); if (b) wordModal(b.dataset.w); };
+    // Le traducteur : mot à mot, dans les deux sens. Il donne les morceaux, l'enfant assemble.
+    const plain = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const toks = (x) => plain(x).split(/[^a-z0-9]+/).filter(Boolean);
+    const known = {}; TP.lessons.forEach((l, li) => l.s.forEach((x, si) => { known[norm(x).join(" ")] = (L.s[li] || [])[si]; }));
+    const index = ALL.map((w) => [w, toks(gloss(w))]).concat(Object.keys(L.more || {}).map((w) => [w, toks(L.more[w])]));
+    const STOP = new Set("les des une the and los las una der die das ein eine und que est pour with para mit mon ton son mes del por aux sur".split(" "));
+    const tq = $("#tq"), tout = $("#tout"); let mode = "a";
+    const chip = (w) => `<button class="chip" data-say="${esc(w)}" ${TP.emoji[w] ? `data-w="${w}"` : ""}>${sp(w)} <b>${esc(w)}</b> ${TP.emoji[w] || ""} ${TP.emoji[w] ? esc(gloss(w)) : ""}</button>`;
+    const trad = () => {
+      const v = tq.value.trim(); if (!v) { tout.innerHTML = ""; return; }
+      if (mode === "a") {
+        const ws = norm(v).filter(Boolean).slice(0, 40), k = ws.join(" ");
+        tout.innerHTML = `<p class="hint">${esc(t("transHintA"))}</p><div class="secretout">${sp(k)}</div>${sndBtn(k)}` +
+          (known[k] ? `<p class="tknown">✅ ${esc(t("transKnown"))} <b>${esc(known[k])}</b></p>` : "") +
+          `<div class="chips">${ws.map((w) => TP.emoji[w] ? chip(w) : `<span class="chip">❓ <b>${esc(w)}</b> ${esc(t("transUnknown"))}</span>`).join("")}</div>`;
+      } else {
+        const qs = toks(v).filter((x) => x.length >= 3 && !STOP.has(x)).slice(0, 6), seen = new Set(), found = [];
+        const near = (g, q) => { if (g.length < 3 || Math.abs(g.length - q.length) > 2) return false; const m = Math.min(g.length, q.length); let c = 0; while (c < m && g[c] === q[c]) c++; return c >= (m <= 4 ? m : m - 1); };
+        [(g, q) => g === q, near].forEach((ok) => qs.forEach((q) => index.forEach(([w, gl]) => { if (!seen.has(w) && gl.some((g) => ok(g, q))) { seen.add(w); found.push(w); } })));
+        const ph = plain(v), sents = [];
+        if (ph.length >= 4) TP.lessons.forEach((l, li) => l.s.forEach((x, si) => { const tr = (L.s[li] || [])[si]; if (sents.length < 3 && tr && plain(tr).includes(ph)) sents.push([x, tr]); }));
+        tout.innerHTML = found.length || sents.length ? `<p class="hint">${esc(t("transHintB"))}</p><div class="chips">${found.slice(0, 8).map(chip).join("")}</div>` +
+          (sents.length ? `<p class="hint">${esc(t("transSent"))}</p><ul class="exs">${sents.map(([a, b]) => `<li><span class="glyphline">${sp(a)}</span><b>${esc(a)}</b> ${sndBtn(a)}<br><em>${esc(b)}</em></li>`).join("")}</ul>` : "")
+          : `<p class="tknown">🤷 ${esc(t("transNone"))}</p>`;
+      }
+    };
+    tq.oninput = trad;
+    app.querySelector(".tradtabs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; app.querySelectorAll(".tradtabs button").forEach((x) => x.classList.toggle("on", x === b)); tq.placeholder = t(mode === "a" ? "transPhA" : "transPhB"); tq.value = ""; tout.innerHTML = ""; tq.focus(); };
+    tout.onclick = (e) => { const b = e.target.closest(".chip[data-w]"); if (b) wordModal(b.dataset.w); };
   }
   function wordModal(w) {
     const exs = [];
