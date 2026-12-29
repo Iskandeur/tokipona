@@ -8,9 +8,11 @@
   const app = $("#app");
 
   /* ---------- état ---------- */
-  const def = { name: "", lang: "", sound: true, xp: 0, done: {}, boss: {}, srs: {}, streak: { d: "", n: 0 }, unlock: false, egg: false, vid: "", acct: null };
+  const def = { name: "", lang: "", sound: true, xp: 0, done: {}, boss: {}, srs: {}, streak: { d: "", n: 0 }, unlock: false, egg: false, vid: "", acct: null, last: "" };
+  const MAIL = /[@＠]/; // un prénom n'est pas une adresse : on ne la garde ni ne l'envoie
   let S = Object.assign({}, def);
   try { S = Object.assign({}, def, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* stockage fermé : on joue sans mémoire */ }
+  if (S.acct && S.name) S.last = S.name; // cet appareil a eu un compte : on proposera de le retrouver
   if (!S.vid) S.vid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* idem */ } pushSoon(); };
 
@@ -273,39 +275,59 @@
       <footer>${t("footer")}</footer>`;
     app.innerHTML = h + nav("");
     const ib = $("#inst"); if (ib) ib.onclick = install;
-    if (!S.name && !S.acct && !sessionStorage.getItem("asked")) askName();
+    if (!S.name && !S.acct && (S.done[0] !== undefined || S.last) && !sessionStorage.getItem("asked")) askName();
   }
   function modal(html) { const d = document.createElement("div"); d.className = "modal"; d.innerHTML = `<div class="sheet">${html}</div>`; document.body.appendChild(d); return d; }
   const codeHtml = (code) => `<div class="code">${code.split(" ").map((w) => `<span>${sp(w)}<b>${w}</b></span>`).join("")}</div>`;
-  function askName() {
+  const brandIn = `<div class="brand in"><span class="sp" aria-hidden="true">toki lili</span><b>toki lili</b></div>`;
+  function askName(after) {
+    const next = typeof after === "function" ? after : route;
     sessionStorage.setItem("asked", "1");
+    if (S.last && !S.acct) return askBack(next);
+    askNew(next);
+  }
+  function askBack(next) { // l'appareil a déjà eu un compte : se reconnecter avant d'en créer un autre
+    const d = modal(`<div class="mascot">🦝</div>${brandIn}<p><b>${t("backHi", { name: esc(S.last) })}</b></p>
+      <button class="btn go" id="back">🔑 ${esc(t("acctBack"))}</button>
+      <button class="btn ghost" id="other">${esc(t("acctOther"))}</button>
+      <button class="lnk" id="skip">${esc(t("acctSkip"))}</button>`);
+    $("#back", d).onclick = () => { d.remove(); askLogin(S.last, next); };
+    $("#other", d).onclick = () => { d.remove(); askNew(next); };
+    $("#skip", d).onclick = () => { d.remove(); next(); };
+  }
+  function askNew(next) {
     const d = modal(`<div class="mascot">🦝</div><div class="brand in"><span class="sp" aria-hidden="true">toki lili</span><b>toki lili</b></div><p>${esc(t("askName"))}</p>
-      <input id="nm" maxlength="20" autocomplete="given-name" placeholder="${esc(t("namePh"))}" value="${esc(S.name)}">
+      <input id="nm" maxlength="60" autocomplete="given-name" placeholder="${esc(t("namePh"))}" value="${esc(S.name)}">
       <p class="err" id="er"></p>
       <button class="btn go" id="mk">${esc(t("acctCreate"))}</button>
       <button class="btn ghost" id="have">${esc(t("acctHave"))}</button>
       <button class="lnk" id="skip">${esc(t("acctSkip"))}</button>
       <p class="hint">${esc(t("privacy"))}</p>`);
     const nm = $("#nm", d), name = () => nm.value.trim().slice(0, 20);
+    const refused = () => { if (!MAIL.test(nm.value)) return false; $("#er", d).textContent = t("noMail"); nm.focus(); return true; };
     const create = async () => {
       if (!name()) return nm.focus();
+      if (refused()) return;
       $("#mk", d).disabled = true;
       try {
         const r = await api("/api/account", { name: name(), vid: S.vid, lang: L.code, state: progress() });
-        S.name = r.name; S.acct = { token: r.token, code: r.code }; save(); sfx.star(); d.remove(); showCode(true);
-      } catch (e) { S.name = name(); save(); d.remove(); route(); } // serveur muet : on joue quand même, sur cet appareil
+        S.name = S.last = r.name; S.acct = { token: r.token, code: r.code }; save(); sfx.star(); d.remove(); showCode(true, next);
+      } catch (e) {
+        if (e.message === "mail") { $("#er", d).textContent = t("noMail"); $("#mk", d).disabled = false; return; }
+        S.name = name(); save(); d.remove(); next();
+      } // serveur muet : on joue quand même, sur cet appareil
     };
     $("#mk", d).onclick = create; nm.onkeydown = (e) => { if (e.key === "Enter") create(); };
-    $("#have", d).onclick = () => { const n = name(); d.remove(); askLogin(n); };
-    $("#skip", d).onclick = () => { S.name = name(); save(); d.remove(); route(); };
+    $("#have", d).onclick = () => { const n = MAIL.test(nm.value) ? "" : name(); d.remove(); askLogin(n, next); };
+    $("#skip", d).onclick = () => { if (refused()) return; S.name = name(); save(); d.remove(); next(); };
     setTimeout(() => nm.focus(), 50);
   }
-  function showCode(first) {
+  function showCode(first, next) {
     if (!S.acct) return;
     const d = modal(`<h2>🔑 ${esc(t("codeTitle"))}</h2><p class="dname">${esc(S.name)}</p>${codeHtml(S.acct.code)}<p>${esc(t("codeHelp"))}</p><button class="btn go" id="ok">${esc(first ? t("codeOk") : t("close"))}</button>`);
-    $("#ok", d).onclick = () => { d.remove(); if (first) route(); };
+    $("#ok", d).onclick = () => { d.remove(); if (first) (next || route)(); };
   }
-  function askLogin(name) {
+  function askLogin(name, next = route, cancel = next) {
     const picked = [];
     const d = modal(`<h2>🔑 ${esc(t("loginTitle"))}</h2><p>${esc(t("loginHelp"))}</p>
       <input id="nm" maxlength="20" autocomplete="given-name" placeholder="${esc(t("namePh"))}" value="${esc(name || "")}">
@@ -320,12 +342,12 @@
     draw(); $("#nm", d).oninput = draw;
     $("#cg", d).onclick = (e) => { const b = e.target.closest("button"); if (b && picked.length < 3) { picked.push(b.dataset.w); sfx.tap(); draw(); } };
     $("#slots", d).onclick = (e) => { const x = e.target.closest("[data-i]"); if (x) { picked.splice(+x.dataset.i, 1); draw(); } };
-    $("#cl", d).onclick = () => { d.remove(); route(); };
+    $("#cl", d).onclick = () => { d.remove(); cancel(); };
     $("#in", d).onclick = async () => {
       $("#in", d).disabled = true;
       try {
         const r = await api("/api/login", { name: $("#nm", d).value.trim(), code: picked.join(" "), vid: S.vid });
-        S.name = r.name; S.acct = { token: r.token, code: r.code }; mergeIn(r.state); save(); sfx.win(); d.remove(); route();
+        S.name = S.last = r.name; S.acct = { token: r.token, code: r.code }; mergeIn(r.state); save(); sfx.win(); d.remove(); next();
       } catch (e) { $("#er", d).textContent = e.status === 403 ? t("loginBad") : e.status === 429 ? t("loginSlow") : t("loginErr"); picked.length = 0; draw(); }
     };
   }
@@ -370,6 +392,11 @@
       steps.push(many && i % 2 ? qBuild(li, si) : qPick(li, si));
     });
     steps.push(qMatch(shuffle(les.w)));
+    if (li === 0 && S.done[0] === undefined) {
+      const w0 = les.w[0], first = [steps.find((s) => s.k === "card" && s.word === w0), steps.find((s) => s.k === "mcq" && s.word === w0)];
+      const tips = steps.filter((s) => s.k === "tip");
+      return first.concat(tips, steps.filter((s) => s.k !== "tip" && !first.includes(s)));
+    }
     return steps;
   }
   function wordQuestion(w, li) { const r = Math.random(); return r < 0.4 ? qMean(w, li) : r < 0.75 ? qWord(w, li) : qGlyph(w, li); }
@@ -380,6 +407,21 @@
     words.slice(0, 12).forEach((w) => qs.push(wordQuestion(w, last)));
     shuffle(lis).slice(0, 4).forEach((li) => { const si = Math.floor(Math.random() * TP.lessons[li].s.length); qs.push(norm(TP.lessons[li].s[si]).length > 2 && Math.random() < 0.5 ? qBuild(li, si) : qPick(li, si)); });
     return shuffle(qs);
+  }
+  const HARD_HP = [9, 11, 13, 14, 16, 18], HARD_PROD = [0.2, 0.35, 0.45, 0.55, 0.65, 0.75];
+  const bossOf = (wi) => TP.hard ? { emoji: TP.worlds[wi].boss.emoji, hp: HARD_HP[wi] } : TP.worlds[wi].boss;
+  const qType = (w) => ({ k: "type", word: w, ask: t("qType"), stem: `<div class="stem"><span class="oe xl">${TP.emoji[w]}</span><span class="big g">${esc(gloss(w))}</span></div>` });
+  // Autant de bonnes réponses que de vie, plus deux questions de marge : trois cœurs, donc deux erreurs permises.
+  // Une part croissante d'un boss à l'autre est à produire (construire une phrase, écrire le mot).
+  function hardSteps(wi) {
+    const final = wi === TP.worlds.length - 1, lis = final ? TP.lessons.map((_, i) => i) : TP.worlds[wi].lessons, last = Math.max(...lis);
+    const n = HARD_HP[wi] + 2, np = Math.round(n * HARD_PROD[wi]);
+    const sents = shuffle([].concat(...lis.map((li) => TP.lessons[li].s.map((s, si) => ({ li, si, len: norm(s).length }))))).filter((x) => x.len >= 3);
+    const built = sents.slice(0, wi === 0 ? np : Math.ceil(np / 2)).map((x) => qBuild(x.li, x.si));
+    const words = shuffle([].concat(...lis.map((i) => TP.lessons[i].w)));
+    const typed = words.slice(0, np - built.length).map(qType);
+    const seen = words.slice(typed.length, typed.length + n - built.length - typed.length).map((w) => wordQuestion(w, last));
+    return shuffle(built.concat(typed, seen));
   }
   function reviewSteps() {
     const known = learned(); if (!known.length) return [];
@@ -396,7 +438,12 @@
 
   /* ---------- le déroulé d'une série ---------- */
   let run = null;
+  function quitRun() { // sortie en cours de leçon : numéro et étape, rien d'autre
+    if (!run || run.li === undefined || run.quit) return;
+    run.quit = true; const s = run.steps[run.i]; if (s) track("quit", `${run.li + 1} ${run.i + 1} ${s.k}`);
+  }
   function startRun(cfg) {
+    if (cfg.li !== undefined) track("lesson_start", String(cfg.li + 1));
     run = Object.assign({ i: 0, mistakes: 0, total: cfg.steps.length, hearts: 3, hp: 0 }, cfg);
     if (run.boss) run.hp = run.boss.hp;
     drawStep();
@@ -412,6 +459,7 @@
     return `<div class="top"><a class="x" href="#/" aria-label="${esc(t("quit"))}">✕</a><div class="bar"><i style="width:${pct}%"></i></div></div>`;
   }
   function drawStep() {
+    if (!run) return;
     const s = run.steps[run.i];
     if (!s || (run.boss && (run.hp <= 0 || run.hearts <= 0))) return finishRun();
     let h = topbar() + `<main class="step">`;
@@ -420,9 +468,13 @@
         <ul class="exs">${(s.tip.ex || []).map(([a, b]) => `<li><span class="glyphline">${sp(a)}</span><b>${esc(a)}</b> ${sndBtn(a)}<br><em>${esc(b)}</em></li>`).join("")}</ul></div>`;
       h += `</main><div class="foot"><button class="btn go" id="next">${esc(t("gotIt"))}</button></div>`;
     } else if (s.k === "card") {
-      h += `<div class="newword">${esc(t("newWord"))}</div>${wordCard(s.word, true)}</main><div class="foot"><button class="btn go" id="next">${esc(t("next"))}</button></div>`;
+      const hi = run.li === 0 && run.i === 0 && !S.acct && S.done[0] === undefined;
+      h += `${hi ? `${brandIn}<p class="firsthi">${esc(t("firstHi"))}</p>` : ""}<div class="newword">${esc(t("newWord"))}</div>${wordCard(s.word, true)}${hi ? `<p class="links"><button class="lnk" id="have0">${esc(t("acctHave"))}</button></p>` : ""}</main><div class="foot"><button class="btn go" id="next">${esc(t("next"))}</button></div>`;
     } else if (s.k === "mcq") {
       h += `<h3 class="ask">${esc(s.ask)}</h3>${s.stem}<div class="opts">${s.opts.map((o, i) => `<button class="opt" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd>${o.html}</button>`).join("")}</div></main><div class="foot" id="foot"></div>`;
+    } else if (s.k === "type") {
+      h += `<h3 class="ask">${esc(s.ask)}</h3>${s.stem}<input id="ty" type="text" maxlength="24" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="toki pona…">
+        </main><div class="foot" id="foot"><button class="btn go" id="check" disabled>${esc(t("check"))}</button></div>`;
     } else if (s.k === "build") {
       h += `<h3 class="ask">${esc(s.ask)}</h3><div class="stem"><span class="big g">${esc(s.tr)}</span></div>
         <div class="answer" id="answer"></div><div class="tiles" id="tiles">${s.tiles.map((w, i) => `<button class="tile" data-i="${i}" data-w="${w}">${sp(w)}<span>${w}</span></button>`).join("")}</div>
@@ -436,6 +488,8 @@
     if (s.k === "tip" || s.k === "card") { $("#next").onclick = advance; if (s.k === "card") { speak(s.word); if (s.word === "kijetesantakalu") { sfx.star(); confetti(["🦝", "⭐", "🦝", "✨"]); } } }
     if (s.k === "mcq") { app.querySelectorAll(".opt").forEach((b) => { b.onclick = () => answerMcq(s, b); }); if (s.say && !s.sent) speak(s.say); }
     if (s.k === "build") wireBuild(s);
+    if (s.k === "type") wireType(s);
+    const h0 = $("#have0"); if (h0) h0.onclick = () => askLogin("", () => { run = null; go(""); }, () => {});
     if (s.k === "match") wireMatch(s);
   }
   function feedback(ok, s, rightHtml) {
@@ -481,6 +535,18 @@
       feedback(ok, s, `<span class="glyphline">${sp(s.sent)}</span> <b>${esc(s.sent)}</b>`); speak(s.sent);
     };
   }
+  function wireType(s) {
+    const inp = $("#ty"), check = $("#check"), w = s.word;
+    const submit = () => {
+      const v = norm(inp.value).join(" "); if (!v || inp.disabled) return;
+      inp.disabled = true;
+      const ok = v === w || (w === "ale" && v === "ali") || (w === "oko" && v === "lukin") || (!!TP.emoji[v] && gloss(v) === gloss(w));
+      feedback(ok, s, `${sp(w)} <b>${w}</b> = ${TP.emoji[w]} ${esc(gloss(w))}`); speak(w);
+    };
+    inp.oninput = () => { check.disabled = !inp.value.trim(); };
+    inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
+    check.onclick = submit; inp.focus();
+  }
   function wireMatch(s) {
     let a = null, b = null, left = s.words.length, errs = 0;
     app.querySelectorAll(".m").forEach((btn) => {
@@ -520,9 +586,13 @@
       const nx = run.li + 1 < TP.lessons.length && worldOf(run.li + 1) === worldOf(run.li) ? `#/lesson/${run.li + 1}` : `#/boss/${worldOf(run.li)}`;
       h = `<main class="end"><div class="endstars">${"⭐".repeat(st)}${"☆".repeat(3 - st)}</div><h1>${esc(st === 3 ? t("perfect") : t("lessonDone"))}</h1>
         <p>${esc(t("youLearned"))}</p><div class="chips">${TP.lessons[run.li].w.map((w) => `<span class="chip">${sp(w)} ${w}</span>`).join("")}</div>
-        <a class="btn go" href="${nx}">${esc(t("next"))} ▶</a><a class="btn ghost" href="#/">${esc(t("backMap"))}</a></main>`;
+        <a class="btn go big" href="${nx}">${nx.startsWith("#/lesson/") ? `${esc(t("lesson"))} ${run.li + 2}` : esc(t("next"))} ▶</a>
+        ${S.acct ? "" : `<div class="keep" id="keep"><p class="hint">${esc(t("keepHint"))}</p><button class="btn ghost" id="keepbtn">${esc(t(S.last ? "acctBack" : "acctCreate"))}</button></div>`}
+        <a class="btn ghost" href="#/">${esc(t("backMap"))}</a></main>`;
     }
     save(); run = null; app.innerHTML = h;
+    const kb = $("#keepbtn");
+    if (kb) { sessionStorage.setItem("asked", "1"); kb.onclick = () => askName(() => { if (S.acct) { const k = $("#keep"); if (k) k.remove(); } }); }
     const ag = $("#again"); if (ag) ag.onclick = (e) => { e.preventDefault(); viewBoss(+location.hash.split("/")[2]); };
   }
 
@@ -534,9 +604,9 @@
   function viewBoss(wi) {
     const W = TP.worlds[wi]; if (!W || !bossOpen(wi)) return go("");
     app.innerHTML = `<main class="end bossintro" style="--c:${W.color}"><div class="endface wob">${W.boss.emoji}</div><h1>${esc(t("bossIntro"))}</h1>
-      <p class="tpline">monsuta li kama! o utala kepeken sona sina!</p><p>${esc(t("bossRules"))}</p>
+      <p class="tpline">monsuta li kama! o utala kepeken sona sina!</p><p>${esc(t("bossRules"))}${TP.hard && wi > 0 ? " " + esc(t("bossType")) : ""}</p>
       <button class="btn go" id="fight">⚔️ ${esc(t("fight"))}</button><a class="btn ghost" href="#/">${esc(t("backMap"))}</a></main>`;
-    $("#fight").onclick = () => { sfx.boss(); startRun({ wi, boss: W.boss, steps: bossSteps(wi) }); };
+    $("#fight").onclick = () => { sfx.boss(); track("boss_start", String(wi)); startRun({ wi, boss: bossOf(wi), steps: TP.hard ? hardSteps(wi) : bossSteps(wi) }); };
   }
   function viewReview() {
     const steps = reviewSteps();
@@ -560,10 +630,10 @@
     grid.onclick = (e) => { const b = e.target.closest(".dcard"); if (b) wordModal(b.dataset.w); };
     // Le traducteur : mot à mot, dans les deux sens. Il donne les morceaux, l'enfant assemble.
     const plain = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const toks = (x) => plain(x).split(/[^a-z0-9]+/).filter(Boolean);
+    const toks = (x) => plain(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     const known = {}; TP.lessons.forEach((l, li) => l.s.forEach((x, si) => { known[norm(x).join(" ")] = (L.s[li] || [])[si]; }));
     const index = ALL.map((w) => [w, toks(gloss(w))]).concat(Object.keys(L.more || {}).map((w) => [w, toks(L.more[w])]));
-    const STOP = new Set("les des une the and los las una der die das ein eine und que est pour with para mit mon ton son mes del por aux sur".split(" "));
+    const STOP = new Set(toks("les des une the and los las una der die das ein eine und que est pour with para mit mon ton son mes del por aux sur что это как для мой моя твой его она они мне тебя"));
     const tq = $("#tq"), tout = $("#tout"); let mode = "a";
     const chip = (w) => `<button class="chip" data-say="${esc(w)}" ${TP.emoji[w] ? `data-w="${w}"` : ""}>${sp(w)} <b>${esc(w)}</b> ${TP.emoji[w] || ""} ${TP.emoji[w] ? esc(gloss(w)) : ""}</button>`;
     const trad = () => {
@@ -656,7 +726,7 @@
   }
   function viewSettings() {
     app.innerHTML = `<main class="page"><h1>⚙️ ${esc(t("navSettings"))}</h1>
-      <label>${esc(t("yourName"))}<input id="nm" maxlength="20" value="${esc(S.name)}" ${S.acct ? "readonly" : ""}></label>
+      <label>${esc(t("yourName"))}<input id="nm" maxlength="60" value="${esc(S.name)}" ${S.acct ? "readonly" : ""}></label>
       ${S.acct ? `<button class="btn ghost" id="mycode">🔑 ${esc(t("myCode"))}</button><button class="btn ghost" id="out">👋 ${esc(t("logout"))}</button>`
         : `<p class="hint">${esc(t("noAcct"))}</p><button class="btn go" id="mkacct">${esc(t("acctCreate"))}</button><button class="btn ghost" id="login">🔑 ${esc(t("acctHave"))}</button>`}
       <label>${esc(t("language"))}<select id="lg">${LANGS.map((c) => `<option value="${c}" ${c === L.code ? "selected" : ""}>${esc(I18N[c].name)}</option>`).join("")}</select></label>
@@ -667,15 +737,15 @@
       <button class="btn ghost danger" id="rs">${esc(t("reset"))}</button>
       <footer>${t("footer")}</footer></main>` + nav("settings");
     $("#inst2").onclick = install;
-    $("#nm").onchange = (e) => { if (!S.acct) { S.name = e.target.value.trim().slice(0, 20); save(); } };
+    $("#nm").onchange = (e) => { if (S.acct) return; if (MAIL.test(e.target.value)) { alert(t("noMail")); e.target.value = S.name; return; } S.name = e.target.value.trim().slice(0, 20); save(); };
     if (S.acct) {
       $("#mycode").onclick = () => showCode(false);
-      $("#out").onclick = async () => { await pushNow(); S = Object.assign({}, def, { lang: S.lang, sound: S.sound, vid: S.vid, done: {}, boss: {}, srs: {}, streak: { d: "", n: 0 } }); save(); sessionStorage.removeItem("asked"); go(""); };
+      $("#out").onclick = async () => { await pushNow(); S = Object.assign({}, def, { lang: S.lang, sound: S.sound, vid: S.vid, last: S.last || S.name, done: {}, boss: {}, srs: {}, streak: { d: "", n: 0 } }); save(); sessionStorage.removeItem("asked"); go(""); };
     } else { $("#mkacct").onclick = askName; $("#login").onclick = () => askLogin(S.name); }
     $("#lg").onchange = (e) => { S.lang = e.target.value; L = I18N[S.lang]; document.documentElement.lang = L.code; save(); viewSettings(); };
     $("#sd").onchange = (e) => { S.sound = e.target.checked; save(); };
     $("#ul").onchange = (e) => { S.unlock = e.target.checked; save(); };
-    $("#rs").onclick = () => { if (confirm(t("resetConfirm"))) { const keep = { lang: S.lang, name: S.name, sound: S.sound, vid: S.vid, acct: S.acct, done: {}, boss: {}, srs: {}, streak: { d: "", n: 0 } }; S = Object.assign({}, def, keep); save(); go(""); } };
+    $("#rs").onclick = () => { if (confirm(t("resetConfirm"))) { const keep = { lang: S.lang, name: S.name, last: S.last, sound: S.sound, vid: S.vid, acct: S.acct, done: {}, boss: {}, srs: {}, streak: { d: "", n: 0 } }; S = Object.assign({}, def, keep); save(); go(""); } };
   }
   function viewDiploma() {
     const n = learned().length, full = TP.worlds.every((_, i) => S.boss[i]);
@@ -693,7 +763,10 @@
 
   /* ---------- routeur ---------- */
   const go = (h) => { if (location.hash === "#/" + h) route(); else location.hash = "#/" + h; };
+  const fresh = () => !S.acct && !S.last && !S.name && !S.xp && !Object.keys(S.done).length && !Object.keys(S.srs).length && !sessionStorage.getItem("intro");
   function route() {
+    if (!location.hash.split("/")[1] && fresh()) { sessionStorage.setItem("intro", "1"); return location.replace("#/lesson/0"); }
+    quitRun(); run = null;
     document.querySelectorAll(".modal").forEach((m) => m.remove());
     stopSay();
     const [, v, arg] = location.hash.split("/");
@@ -706,7 +779,7 @@
     if (v === "secret") return viewSecret(arg);
     if (v === "settings") return viewSettings();
     if (v === "diploma") return viewDiploma();
-    run = null; viewHome();
+    viewHome();
   }
   window.addEventListener("hashchange", route);
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); speak(b.dataset.say); } });
@@ -725,9 +798,9 @@
   route();
   track("visit");
   if (S.acct) api("/api/load", { token: S.acct.token }).then((r) => {
-    S.name = r.name; S.acct.code = r.code; mergeIn(r.state); save();
+    S.name = S.last = r.name; S.acct.code = r.code; mergeIn(r.state); save();
     if (!run && !document.querySelector(".modal") && (location.hash === "" || location.hash === "#/")) route();
   }, (e) => { if (e.status === 403) { S.acct = null; save(); } });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  window.addEventListener("pagehide", () => { if (S.acct && syncT) pushNow(); });
+  window.addEventListener("pagehide", () => { quitRun(); if (S.acct && syncT) pushNow(); });
 })();
