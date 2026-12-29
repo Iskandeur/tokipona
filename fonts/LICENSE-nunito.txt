@@ -1,0 +1,2 @@
+Nunito (sous-ensembles cyrilliques, via Fontsource) : Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito).
+SIL Open Font License 1.1, https://openfontlicense.org
