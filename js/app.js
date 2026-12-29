@@ -540,7 +540,7 @@
     const submit = () => {
       const v = norm(inp.value).join(" "); if (!v || inp.disabled) return;
       inp.disabled = true;
-      const ok = v === w || (w === "ale" && v === "ali") || (!!TP.emoji[v] && gloss(v) === gloss(w));
+      const ok = v === w || (w === "ale" && v === "ali") || (w === "oko" && v === "lukin") || (!!TP.emoji[v] && gloss(v) === gloss(w));
       feedback(ok, s, `${sp(w)} <b>${w}</b> = ${TP.emoji[w]} ${esc(gloss(w))}`); speak(w);
     };
     inp.oninput = () => { check.disabled = !inp.value.trim(); };
@@ -633,7 +633,7 @@
     const toks = (x) => plain(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     const known = {}; TP.lessons.forEach((l, li) => l.s.forEach((x, si) => { known[norm(x).join(" ")] = (L.s[li] || [])[si]; }));
     const index = ALL.map((w) => [w, toks(gloss(w))]).concat(Object.keys(L.more || {}).map((w) => [w, toks(L.more[w])]));
-    const STOP = new Set("les des une the and los las una der die das ein eine und que est pour with para mit mon ton son mes del por aux sur что это как для мой моя твой его она они мне тебя".split(" "));
+    const STOP = new Set(toks("les des une the and los las una der die das ein eine und que est pour with para mit mon ton son mes del por aux sur что это как для мой моя твой его она они мне тебя"));
     const tq = $("#tq"), tout = $("#tout"); let mode = "a";
     const chip = (w) => `<button class="chip" data-say="${esc(w)}" ${TP.emoji[w] ? `data-w="${w}"` : ""}>${sp(w)} <b>${esc(w)}</b> ${TP.emoji[w] || ""} ${TP.emoji[w] ? esc(gloss(w)) : ""}</button>`;
     const trad = () => {
